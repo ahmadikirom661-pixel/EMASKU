@@ -28,6 +28,7 @@ import { TeacherGuideView } from './components/TeacherGuideView';
 import { StemLabPage, type StemWorksheetState } from './components/StemLabPage';
 import { ShareWebsiteModal } from './components/ShareWebsiteModal';
 import { ConfettiBurst } from './components/ConfettiBurst';
+import { LearningModuleSection } from './components/LearningModuleSection';
 import {
   DEFAULT_STEM_INPUTS,
   type StemExperimentRecord,
@@ -1033,6 +1034,16 @@ export default function App() {
                 </div>
               </div>
             </section>
+
+            {/* Interactive Learning Module / Materi Bacaan Khalifatullah Fil 'Ard */}
+            <LearningModuleSection
+              config={config}
+              onOpenStemLab={() => {
+                setView('stem');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              onStartLevel1={() => startLevel(1)}
+            />
 
             {/* 4 Progressive Levels Grid */}
             <section>
