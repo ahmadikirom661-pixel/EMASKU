@@ -1,0 +1,455 @@
+Kumpulan Prompt Master Media Pembelajaran Interaktif
+STEM + Lab Maya, Gamifikasi Sederhana, dan MPI Bermakna Secara Keilmuan
+Disusun pada 14 November 2026
+Tentang dokumen ini
+Dokumen ini menghimpun tiga prompt master untuk membuat media pembelajaran interaktif dengan bantuan AI. Ketiganya dirancang lintas mata pelajaran dan jenjang (SD, SMP, SMA/SMK), mengutamakan akurasi keilmuan, dan menghasilkan produk yang mudah diedit guru.
+Prompt 1 adalah versi 2 yang sudah memuat penyempurnaan: tampilan lebih menarik, aturan akurasi keilmuan yang lebih ketat, serta adaptasi lintas mapel dan jenjang.
+Ringkasan tiga prompt
+Prompt	Cocok untuk	Ciri utama dan keluaran
+1. STEM + Lab Maya	Pembelajaran inkuiri bertahap dengan simulasi eksperimen dan lembar kerja siswa.	Alur misi 0-8, lab maya sesuai topik, isian siswa di tiap tahap, jawaban terekam, unduh PDF. Keluaran: satu file HTML.
+2. Gamifikasi Sederhana	Latihan, penguatan konsep, remedial, dan persiapan ujian atau olimpiade.	Poin, level, nyawa, streak, lencana, papan skor lokal, laporan PDF. Keluaran: satu file HTML.
+3. MPI Sederhana dan Bermakna	Pembelajaran satu konsep inti dengan beban kognitif ringan dan penalaran ilmiah yang kuat.	Lima babak: pemantik, eksplorasi, penjelasan, penerapan, refleksi. Keluaran: file HTML atau storyboard presentasi 16:9.
+Cara memakai
+1.	Salin seluruh isi kotak prompt, dari baris judul sampai bagian KELUARAN, ke AI pilihan.
+2.	Isi bagian [INPUT] terlebih dahulu: jenjang, mata pelajaran, topik, dan tujuan pembelajaran.
+3.	Minta hasil Langkah 0 (perencanaan keilmuan) lebih dulu, baca, dan koreksi sebelum meminta produk lengkap.
+4.	Minta AI memeriksa ulang akurasi konsep, rumus, dan kunci jawaban, lalu verifikasi sendiri atau bersama rekan sejawat.
+5.	Uji coba di HP siswa, termasuk tombol unduh PDF, sebelum dibagikan ke seluruh kelas.
+Prompt 1: STEM + Lab Maya
+Gunakan untuk pembelajaran inkuiri bertahap. Setiap tahap memiliki kegiatan yang harus diisi siswa, lab maya sesuai topik, dan seluruh jawaban dapat diunduh sebagai PDF.
+PROMPT MASTER v2: MEDIA PEMBELAJARAN INTERAKTIF STEM + LAB MAYA
+(Lintas Mapel dan Jenjang, Akurat secara Keilmuan, Berbasis Petualangan)
+ 
+=== [INPUT] (ISI SESUAI KEBUTUHAN) ===
+- Jenjang / Kelas / Fase     : (SD / SMP / SMA/SMK) / Kelas ... / Fase ...
+- Mata pelajaran             : (IPA, Fisika, Kimia, Biologi, Matematika,
+                               Informatika, IPS/Geografi, Ekonomi, dll.)
+- Topik                      : ...
+- Tujuan pembelajaran (2-3)  : ...
+- Durasi                     : ... JP (± ... menit)
+- Konteks lokal (opsional)   : ... (daerah, budaya, mata pencaharian)
+- Tema cerita / maskot       : ... (contoh: penjelajah, detektif sains, kapten kapal)
+- Gaya visual                : ... (contoh: cerah-playful, futuristik, bernuansa alam)
+- Identitas sekolah          : ...
+ 
+=== PERAN ===
+Kamu adalah tim gabungan: (1) guru ahli mapel dan Kurikulum Merdeka,
+(2) ilmuwan/pakar konten bidang terkait, (3) desainer pengalaman belajar
+(learning experience designer), dan (4) pengembang web front-end.
+ 
+=== TUGAS ===
+Buat SATU file HTML mandiri (HTML + CSS + JS inline) berupa media
+pembelajaran interaktif berbasis STEM/STEAM dengan LAB MAYA yang relevan
+dengan topik. Siswa mengerjakan misi bertahap, mengisi kegiatan di setiap
+tahap, dan di akhir seluruh jawaban terekam dan dapat diunduh sebagai PDF.
+ 
+=== LANGKAH 0: SEBELUM MENULIS KODE (WAJIB) ===
+Lakukan dan tampilkan ringkas:
+1. Peta konsep inti topik dan miskonsepsi umum siswa pada jenjang ini.
+2. Model ilmiah/matematis yang akan dipakai lab maya (rumus, hukum,
+   asumsi, rentang nilai wajar, satuan).
+3. Jenis lab maya yang dipilih beserta alasannya (lihat Panduan Lab Maya).
+4. Rancangan alur misi dan keterkaitan setiap tahap dengan tujuan pembelajaran.
+Jika ada bagian yang tidak pasti secara ilmiah, tandai dan jangan
+mengarang data.
+ 
+=== ATURAN KEILMUAN (AKURASI) ===
+- Seluruh konsep, rumus, nilai, dan satuan harus benar dan sesuai buku teks
+  jenjang tersebut; sederhanakan tanpa menyalahkan konsep (hindari
+  miskonsepsi).
+- Simulasi harus mengikuti model ilmiah yang tertulis di komentar kode:
+  perubahan variabel harus menghasilkan perubahan hasil yang masuk akal
+  (arah dan besar perubahan).
+- Batasi rentang slider ke nilai yang realistis; tampilkan satuan di semua
+  angka.
+- Jika memakai penyederhanaan atau idealisasi (misal gesekan diabaikan),
+  tampilkan catatan "Asumsi simulasi" yang terlihat oleh siswa.
+- Sertakan bagian "Fakta Sains / Sumber Rujukan" berisi rujukan umum
+  (buku teks, lembaga resmi). Jangan menulis kutipan, tahun, atau tautan
+  yang tidak bisa dipastikan.
+- Jangan menyajikan data eksperimen buatan seolah-olah data nyata; beri
+  label "data simulasi".
+- Lakukan pemeriksaan mandiri di akhir (lihat Checklist Kualitas).
+ 
+=== PANDUAN ADAPTASI JENJANG ===
+SD (Kelas 1-6): kalimat pendek, instruksi bergambar, isian dominan
+  pilih/seret/centang, 1-2 variabel, angka sederhana, teks besar, suara/
+  umpan balik ceria, durasi per tahap singkat.
+SMP (Kelas 7-9): campuran isian pilihan dan uraian singkat, 2-3 variabel,
+  tabel data dan grafik sederhana, istilah ilmiah dengan penjelasan.
+SMA/SMK (Kelas 10-12): hipotesis terukur, 3+ variabel, analisis kuantitatif
+  (rumus, regresi sederhana, galat/ketidakpastian), argumentasi berbasis
+  data, pertanyaan HOTS, kaitan dengan aplikasi industri/riset.
+ 
+=== PANDUAN LAB MAYA PER MAPEL (PILIH YANG PALING SESUAI) ===
+- Fisika/IPA fisis: simulasi gerak, gaya, listrik, gelombang, optik (canvas).
+- Kimia: titrasi, reaksi, laju reaksi, pH, struktur partikel (visual).
+- Biologi/IPA hayati: ekosistem, sel, sistem organ, genetika, rantai makanan
+  (agen/zona interaktif).
+- Matematika: manipulasi grafik fungsi, geometri dinamis, peluang/statistik
+  dengan simulasi acak.
+- Informatika: simulasi algoritma, logika, pemrograman blok sederhana.
+- IPS/Geografi: peta interaktif, simulasi demografi/iklim, grafik data.
+- Ekonomi: simulasi pasar (permintaan-penawaran), anggaran, usaha kecil.
+- Bahasa/Seni (bila relevan): studio interaktif, penyusunan teks/karya
+  dengan umpan balik terstruktur.
+Jika mapel tidak ada di daftar, rancang lab maya yang paling sesuai dengan
+kegiatan inkuiri khas mapel tersebut.
+ 
+=== ALUR MISI (KERANGKA, SESUAIKAN DENGAN MAPEL) ===
+Tampilkan progres (stepper) dan peta misi. Siswa lanjut hanya setelah isian
+wajib terisi.
+0. Pembuka dan Identitas Siswa (nama, kelas, absen, tanggal otomatis);
+   pengenalan tokoh/maskot dan misi besar.
+1. Misi 1 - Temukan Masalah: fenomena kontekstual + pertanyaan pemantik.
+   Isian: pertanyaan siswa, dugaan awal.
+2. Misi 2 - Pelajari Konsep: materi visual interaktif (kartu, tab, animasi).
+   Isian: mini-kuis / melengkapi / menjodohkan.
+3. Misi 3 - LAB MAYA: eksperimen dengan variabel; "Rekam Data" ke tabel
+   (minimal 3 percobaan). Isian: variabel bebas, terikat, kontrol, catatan.
+4. Misi 4 - Olah Data (Matematika): hitung dan grafik otomatis dari data
+   siswa. Isian: interpretasi pola.
+5. Misi 5 - Rancang Solusi (Teknologi/Rekayasa): tantangan desain atau
+   penerapan konsep. Isian: rancangan, alasan, prediksi.
+6. Misi 6 - Simpulkan dan Refleksi: kesimpulan terhadap hipotesis, kaitan
+   kehidupan sehari-hari, refleksi diri.
+7. Misi 7 - Evaluasi: 3-5 soal dengan skor otomatis dan umpan balik
+   penjelasan (bukan sekadar benar/salah).
+8. Rekap, Lencana, dan Unduh PDF.
+Boleh menyesuaikan jumlah dan nama tahap agar sesuai karakter mapel.
+ 
+=== DAYA TARIK (ENGAGEMENT) ===
+- Narasi cerita ringan dengan maskot yang memberi petunjuk dan umpan balik
+  di setiap misi.
+- Gamifikasi: poin, bintang, lencana per misi, bilah progres, dan "level"
+  akhir; jangan sampai mengalahkan tujuan belajar.
+- Umpan balik instan, positif, dan informatif; petunjuk bertingkat (hint 1,
+  hint 2) saat siswa salah.
+- Animasi mikro (transisi halus, efek saat data direkam, konfeti saat misi
+  selesai); hormati pengaturan "prefers-reduced-motion".
+- Variasi jenis kegiatan (seret-lepas, slider, pilih, uraian singkat,
+  mengurutkan) agar tidak monoton.
+- Tampilan sesuai gaya visual di input, konsisten, dan tidak ramai berlebihan.
+- Opsional: efek suara sederhana (WebAudio) dengan tombol bisukan.
+ 
+=== INKLUSIVITAS DAN KEMUDAHAN AKSES ===
+- Mobile-first, tombol besar, kontras tinggi, ukuran font dapat diperbesar.
+- Dapat dioperasikan dengan keyboard; label teks pada elemen interaktif.
+- Tidak bergantung pada warna saja untuk menyampaikan makna.
+- Berjalan ringan di HP spesifikasi rendah dan tanpa koneksi setelah dimuat
+  (kecuali library CDN).
+ 
+=== PEREKAMAN JAWABAN ===
+- Simpan semua isian dalam satu objek state JavaScript.
+- Simpan otomatis ke localStorage (dibungkus try/catch); sediakan tombol
+  "Mulai Ulang" dengan konfirmasi.
+- Validasi isian wajib dengan pesan yang ramah.
+ 
+=== EKSPOR PDF ===
+- Gunakan jsPDF (+ jsPDF-AutoTable bila perlu) dari cdnjs.cloudflare.com
+  dengan versi tetap.
+- Isi PDF: judul, identitas siswa, topik, tujuan pembelajaran, jawaban per
+  tahap, tabel data lab (berlabel "data simulasi"), gambar grafik dari
+  canvas, skor dan lencana, tanggal cetak.
+- Tata letak rapi, paginasi otomatis, teks panjang dibungkus benar, dukungan
+  karakter Indonesia.
+- Nama file: LKPD_[Topik]_[NamaSiswa].pdf; tombol unduh aktif setelah isian
+  wajib terpenuhi.
+ 
+=== BATASAN TEKNIS ===
+- Satu file .html; tanpa backend; tanpa gambar eksternal (gunakan SVG inline
+  atau emoji).
+- Jangan memakai tag <form> bawaan untuk pengiriman.
+- Kode terstruktur per tahap, berkomentar, dan mudah diedit guru (teks, soal,
+  parameter simulasi dikumpulkan dalam satu objek konfigurasi di bagian atas).
+ 
+=== CHECKLIST KUALITAS (JALANKAN SEBELUM MENYERAHKAN) ===
+[ ] Konsep dan rumus benar untuk jenjang ini.
+[ ] Arah perubahan simulasi masuk akal, satuan konsisten, rentang realistis.
+[ ] Asumsi dan keterbatasan simulasi ditampilkan.
+[ ] Setiap tahap punya isian yang terkait tujuan pembelajaran.
+[ ] Bahasa sesuai usia dan bebas miskonsepsi.
+[ ] Semua isian tersimpan dan muncul lengkap di PDF.
+[ ] Tampilan nyaman di layar HP kecil.
+Laporkan hasil checklist dan sebutkan bila ada yang belum terpenuhi.
+ 
+=== KELUARAN ===
+1. Hasil Langkah 0 (peta konsep, model ilmiah, jenis lab maya, alur misi).
+2. Kode HTML lengkap siap pakai.
+3. Hasil checklist kualitas.
+4. Panduan singkat guru: mengganti konten dan parameter, menjalankan, dan
+   membagikan ke siswa.
+Catatan pemakaian
+•	Sebutkan jenis simulasi yang diinginkan pada [INPUT] (misalnya "simulasi laju pernapasan dengan slider aktivitas") agar lab maya tidak generik.
+•	Jika hasil terlalu panjang untuk satu kali jawaban, minta dibuat bertahap: tahap 0-3 lebih dulu, lalu tahap 4-8.
+•	Untuk topik yang rumit (kimia kuantitatif, fisika SMA), minta satu putaran tambahan: "Periksa ulang model simulasi dan rumusnya, lalu perbaiki bila ada yang tidak akurat."
+•	Jika jawaban siswa perlu terkumpul otomatis ke guru, bukan hanya PDF, tambahkan bagian pengiriman data ke layanan seperti Google Apps Script.
+Prompt 2: Gamifikasi Sederhana
+Gunakan untuk latihan dan penguatan konsep. Model gamifikasi ringan: poin, level, nyawa, streak, dan lencana, tanpa cerita panjang atau lab maya.
+PROMPT MASTER: MEDIA PEMBELAJARAN GAMIFIKASI SEDERHANA
+(Lintas Mapel dan Jenjang, Akurat secara Keilmuan)
+ 
+=== [INPUT] (ISI SESUAI KEBUTUHAN) ===
+- Jenjang / Kelas / Fase     : SMP NEGERI 1 JOMBANG / Kelas 9 / Fase D
+- Mata pelajaran             : PENDIDIKAN AGAMA ISLAM
+- Topik                      : Khalifatullah Fil 'Ard
+- Tujuan pembelajaran (2-3)  : Siswa mampu meneladani Sifat Kholifah
+- Durasi bermain             : ± 40 menit
+- Jumlah level               : 4
+- Tema / maskot              : petualang, kapten, robot
+- Gaya visual                : cerah-playful, retro pixel, alam)
+- Identitas sekolah (opsional):SMPN 1 JOMBANG
+ 
+=== PERAN ===
+Kamu adalah gabungan guru ahli mapel (Kurikulum Merdeka), pakar konten
+bidang terkait, desainer game edukasi, dan pengembang web front-end.
+ 
+=== TUGAS ===
+Buat SATU file HTML mandiri (HTML + CSS + JS inline) berupa media
+pembelajaran interaktif dengan model GAMIFIKASI SEDERHANA untuk topik di
+atas. Siswa belajar sambil bermain melewati level-level, dan hasil
+permainannya dapat dilihat serta diunduh.
+ 
+=== LANGKAH 0: SEBELUM MENULIS KODE (WAJIB) ===
+Tampilkan ringkas:
+1. Konsep inti topik dan miskonsepsi umum pada jenjang ini.
+2. Pembagian konsep ke tiap level (dari mudah ke sulit) dan kaitannya
+   dengan tujuan pembelajaran.
+3. Jenis mekanik soal/tantangan yang dipakai di tiap level.
+Jika ada bagian yang tidak pasti secara ilmiah, tandai; jangan mengarang.
+ 
+=== MODEL GAMIFIKASI (SEDERHANA, WAJIB ADA) ===
+1. POIN: benar = +10; bonus kecepatan opsional (+1 s.d. +5); salah = 0
+   (tanpa pengurangan poin agar siswa tidak takut mencoba).
+2. LEVEL: 3-5 level berurutan, tiap level 5-8 tantangan; level berikutnya
+   terbuka setelah mencapai ambang lulus (misal 60% benar).
+3. NYAWA (opsional, 3 hati): berkurang saat salah; jika habis, siswa
+   mengulang level dengan tantangan yang diacak ulang (bukan game over
+   permanen).
+4. STREAK: jawaban benar beruntun memberi pengali bonus (x2, x3) dengan
+   indikator visual.
+5. LENCANA: 3-5 lencana sederhana (contoh: "Pemula", "Streak 5",
+   "Tanpa Salah", "Tuntas Semua Level"), muncul dengan animasi.
+6. BILAH PROGRES dan peringkat bintang (1-3) per level.
+7. PAPAN SKOR LOKAL: menyimpan 5 skor tertinggi di perangkat (localStorage
+   dalam try/catch), diberi nama siswa.
+Hindari: persaingan yang mempermalukan, hitung mundur yang menekan
+berlebihan, atau hadiah yang tidak terkait pembelajaran.
+ 
+=== MEKANIK TANTANGAN (VARIASIKAN) ===
+Gunakan minimal 3 jenis, disesuaikan jenjang dan mapel:
+- Pilihan ganda bergambar/SVG
+- Seret-lepas (mencocokkan istilah, mengurutkan proses, melabeli gambar)
+- Benar/Salah cepat
+- Isian singkat atau angka (untuk SMP/SMA)
+- Slider/tebak hasil (prediksi lalu lihat jawaban)
+Setiap jawaban memberi UMPAN BALIK penjelasan singkat (mengapa benar/salah),
+bukan sekadar tanda benar-salah; sediakan petunjuk (hint) bertingkat yang
+mengurangi bonus tetapi tidak menghilangkan poin dasar.
+ 
+=== ADAPTASI JENJANG ===
+SD: instruksi singkat dan bergambar, tombol besar, 1 konsep per tantangan,
+  teks besar, tanpa timer ketat.
+SMP: kombinasi pilihan, seret-lepas, dan isian singkat; timer opsional
+  yang longgar; istilah ilmiah dengan penjelasan.
+SMA/SMK: soal analitis/HOTS, perhitungan dan interpretasi data, variasi
+  tingkat kesulitan adaptif (soal makin sulit saat streak tinggi).
+ 
+=== ATURAN KEILMUAN ===
+- Konsep, rumus, nilai, dan satuan harus benar sesuai buku teks jenjang.
+- Distraktor (pilihan salah) harus masuk akal dan mewakili miskonsepsi
+  umum, bukan asal-asalan; pastikan hanya SATU jawaban yang benar.
+- Soal bervariasi tingkat kognitif (mengingat, memahami, menerapkan).
+- Jangan menulis kutipan, tahun, atau tautan sumber yang tidak pasti.
+- Lakukan pemeriksaan mandiri pada kunci jawaban sebelum menyerahkan.
+ 
+=== DAYA TARIK DAN AKSESIBILITAS ===
+- Maskot memberi sapaan, semangat, dan petunjuk.
+- Animasi mikro (transisi halus, konfeti saat naik level); hormati
+  "prefers-reduced-motion".
+- Efek suara sederhana (WebAudio) dengan tombol bisukan.
+- Mobile-first, tombol besar, kontras tinggi, dapat dioperasikan dengan
+  keyboard, makna tidak bergantung pada warna saja.
+- Ringan di HP spesifikasi rendah; ikon memakai SVG inline atau emoji.
+ 
+=== PEREKAMAN DAN LAPORAN ===
+- Simpan state permainan (nama, skor, level, lencana, riwayat jawaban) dalam
+  satu objek JavaScript; autosave ke localStorage (try/catch) dan tombol
+  "Mulai Ulang" dengan konfirmasi.
+- Layar akhir: skor total, bintang per level, lencana, jumlah benar/salah
+  per konsep, serta saran "konsep yang perlu diulang".
+- Tombol "Unduh Laporan PDF" (jsPDF dari cdnjs.cloudflare.com versi tetap)
+  berisi identitas siswa, topik, skor, lencana, ringkasan hasil per level,
+  daftar soal yang salah beserta pembahasannya, dan tanggal.
+- Nama file: Hasil_[Topik]_[NamaSiswa].pdf
+ 
+=== BATASAN TEKNIS ===
+- Satu file .html; tanpa backend; tanpa gambar eksternal.
+- Jangan memakai tag <form> bawaan.
+- Semua konten (soal, kunci, penjelasan, ambang lulus, jumlah nyawa) berada
+  dalam satu objek konfigurasi di bagian atas agar mudah diedit guru.
+- Bank soal diacak urutannya setiap permainan; kode terstruktur dan
+  berkomentar.
+ 
+=== CHECKLIST KUALITAS (JALANKAN SEBELUM MENYERAHKAN) ===
+[ ] Setiap soal punya satu jawaban benar yang akurat dan penjelasan.
+[ ] Kesulitan naik bertahap antar level; ambang lulus wajar.
+[ ] Aturan poin, nyawa, streak konsisten dan tidak menimbulkan celah curang
+    sederhana (misalnya klik asal berulang).
+[ ] Gamifikasi mendukung tujuan pembelajaran, bukan mengalihkan.
+[ ] Nyaman di layar HP kecil dan dapat dimainkan tanpa penjelasan panjang.
+[ ] Laporan PDF lengkap dan benar.
+Laporkan hasil checklist dan bagian yang belum terpenuhi.
+ 
+=== KELUARAN ===
+1. Hasil Langkah 0 (pembagian konsep per level dan jenis tantangan).
+2. Kode HTML lengkap siap pakai.
+3. Hasil checklist kualitas.
+4. Panduan singkat guru: mengganti soal dan pengaturan, menjalankan, dan
+   membagikan ke siswa.
+Catatan pemakaian
+•	Untuk memadukan dengan simulasi, tambahkan satu baris di [INPUT]: "Sertakan 1 level tantangan simulasi interaktif."
+•	Untuk kelas yang mudah ramai, pilih tanpa timer dan tanpa nyawa agar siswa fokus pada konsep. Untuk penguatan sebelum ujian atau latihan olimpiade, aktifkan streak dan timer yang longgar.
+•	Periksa sendiri kunci jawaban pada beberapa soal acak sebelum dibagikan. Kunci yang keliru cepat merusak kepercayaan siswa pada media.
+Prompt 3: MPI Sederhana dan Bermakna
+Gunakan untuk membangun pemahaman satu konsep inti dengan desain ramping. Setiap elemen harus melayani konsep tersebut. Format keluaran dapat dipilih: file HTML atau storyboard presentasi 16:9.
+PROMPT MASTER: MPI SEDERHANA, BERMAKNA SECARA KEILMUAN
+(Media Pembelajaran Interaktif, Lintas Mapel dan Jenjang)
+ 
+=== [INPUT] (ISI SESUAI KEBUTUHAN) ===
+- Format keluaran            : (A) Satu file HTML interaktif
+                               (B) Presentasi interaktif 16:9 (rancangan
+                                   slide untuk Canva/PowerPoint)
+- Jenjang / Kelas / Fase     : ...
+- Mata pelajaran             : ...
+- Topik                      : ...
+- Tujuan pembelajaran (1-3)  : ...
+- Durasi                     : ± ... menit
+- Konteks lokal (opsional)   : ...
+- Maskot / tema (opsional)   : ...
+- Identitas sekolah          : ...
+ 
+=== PERAN ===
+Kamu adalah guru ahli mapel (Kurikulum Merdeka), pakar konten bidang
+terkait, dan desainer media pembelajaran yang menganut prinsip
+"sederhana tetapi bermakna".
+ 
+=== PRINSIP RANCANGAN ===
+1. SATU KONSEP INTI: tentukan satu gagasan besar yang harus dipahami siswa;
+   semua elemen media melayani gagasan itu.
+2. SETIAP ELEMEN PUNYA FUNGSI: jika sebuah animasi, gambar, atau kuis tidak
+   membantu memahami konsep inti, hapus.
+3. KURANGI BEBAN KOGNITIF: satu ide per layar/slide, teks singkat, visual
+   mendukung (bukan menghias), istilah baru dijelaskan saat pertama muncul.
+4. SISWA MENGKONSTRUKSI PEMAHAMAN: ada prediksi, aksi, pengamatan, lalu
+   penjelasan, bukan hanya membaca.
+5. TERHUBUNG DENGAN KEHIDUPAN: pembuka dan penutup memakai fenomena
+   nyata yang dikenal siswa.
+ 
+=== LANGKAH 0: PERENCANAAN KEILMUAN (WAJIB, TAMPILKAN RINGKAS) ===
+1. Konsep inti (1 kalimat) dan 3-5 subkonsep pendukung beserta urutan
+   logisnya.
+2. Prasyarat pengetahuan siswa pada jenjang ini.
+3. Miskonsepsi umum yang akan diluruskan, dan di bagian mana media
+   meluruskannya.
+4. Model/representasi ilmiah yang dipakai (diagram, rumus, analogi) dan
+   batas kebenarannya (di mana analogi berhenti berlaku).
+5. Satu interaksi utama yang paling efektif membangun konsep, beserta
+   alasannya.
+Bila ada bagian yang tidak pasti secara ilmiah, tandai; jangan mengarang.
+ 
+=== KERANGKA ALUR (RAMPING, 5 BABAK) ===
+1. PEMANTIK (1 layar): fenomena nyata + satu pertanyaan.
+   Interaksi: siswa memilih/menulis prediksi awalnya.
+2. EKSPLORASI (1 interaksi utama): siswa mengubah satu hingga dua
+   variabel, menggeser/menyeret/memilih, dan langsung melihat akibatnya.
+   Tampilkan hubungan sebab-akibat secara visual dan berlabel satuan.
+3. PENJELASAN KONSEP (2-4 layar): konsep disajikan setelah siswa
+   mengalami, dengan istilah ilmiah, representasi (diagram/rumus), dan
+   pelurusan miskonsepsi ("Ternyata...").
+4. PENERAPAN (1-2 tantangan): soal/kasus kontekstual yang menuntut siswa
+   menerapkan konsep, bukan sekadar mengingat. Umpan balik berupa
+   penjelasan, bukan hanya benar/salah.
+5. REFLEKSI: bandingkan dengan prediksi awal ("Apakah dugaanmu berubah?
+   Mengapa?") dan satu pertanyaan penutup yang menghubungkan ke
+   kehidupan sehari-hari.
+ 
+=== KRITERIA "BERMAKNA SECARA KEILMUAN" ===
+- Konsep, istilah, rumus, nilai, dan satuan benar dan sesuai buku teks
+  jenjang; sederhana tanpa menyalahkan konsep.
+- Ada hubungan sebab-akibat/penalaran yang eksplisit, bukan sekadar fakta
+  lepas.
+- Representasi ganda: minimal dua bentuk (teks + visual/diagram/grafik/
+  simulasi mini) untuk konsep inti.
+- Ada kontras prediksi vs hasil untuk memunculkan konflik kognitif yang
+  sehat.
+- Asumsi dan keterbatasan model/simulasi disebutkan singkat bila ada.
+- Tidak menyajikan data buatan seolah-olah data nyata (beri label
+  "data simulasi" bila perlu).
+- Jangan menulis kutipan, tahun, atau tautan sumber yang tidak pasti;
+  rujuk secara umum ("buku teks IPA Kurikulum Merdeka").
+ 
+=== ADAPTASI JENJANG ===
+SD: kalimat pendek, ikon besar, aksi seret/pilih, 1 variabel, analogi dekat
+  keseharian.
+SMP: 1-2 variabel, istilah ilmiah dengan penjelasan, grafik/tabel
+  sederhana.
+SMA/SMK: pertanyaan analitis, hubungan kuantitatif (rumus, grafik),
+  argumentasi berbasis data, keterkaitan dengan aplikasi nyata.
+ 
+=== DESAIN (SEDERHANA TAPI MENARIK) ===
+- Palet 3-4 warna konsisten, kontras tinggi, 1-2 jenis huruf, banyak ruang
+  kosong.
+- Maskot (jika ada) hanya memberi petunjuk singkat, tidak mengganggu.
+- Animasi hanya untuk menjelaskan proses (bukan pemanis); hormati
+  "prefers-reduced-motion".
+- Mobile-first, tombol besar, dapat dioperasikan keyboard, makna tidak
+  bergantung pada warna saja.
+ 
+=== SPESIFIKASI PER FORMAT ===
+(A) HTML:
+  - Satu file .html (HTML+CSS+JS inline), tanpa backend, tanpa gambar
+    eksternal (gunakan SVG inline/emoji); pustaka hanya via CDN dengan
+    versi tetap.
+  - Semua teks, soal, kunci, dan parameter di satu objek konfigurasi di
+    atas agar mudah diedit guru.
+  - Simpan isian siswa (prediksi, jawaban, refleksi) dalam satu state;
+    autosave localStorage (try/catch); tombol "Unduh PDF" (jsPDF) berisi
+    identitas, jawaban per babak, skor, dan tanggal.
+(B) PRESENTASI 16:9:
+  - Berikan storyboard per slide: nomor, judul, isi teks (singkat),
+    deskripsi visual, elemen interaktif (hyperlink antarslide, tombol
+    pilihan, kuis klik, animasi muncul), dan catatan untuk guru.
+  - Tentukan alur navigasi (tombol Beranda/Kembali/Lanjut) serta slide
+    umpan balik benar dan salah.
+  - Sertakan daftar aset visual yang perlu dibuat atau dicari beserta
+    kata kunci pencariannya.
+  - Jumlah slide ramping (sekitar 10-15) sesuai durasi.
+ 
+=== CHECKLIST KUALITAS (JALANKAN SEBELUM MENYERAHKAN) ===
+[ ] Seluruh elemen mendukung satu konsep inti.
+[ ] Konsep dan istilah akurat untuk jenjang; miskonsepsi diluruskan.
+[ ] Ada prediksi, interaksi, penjelasan, penerapan, dan refleksi.
+[ ] Kalimat singkat; satu ide per layar/slide.
+[ ] Umpan balik menjelaskan alasan, bukan hanya benar/salah.
+[ ] Tampilan nyaman di layar HP/proyektor.
+Laporkan hasil checklist dan bagian yang belum terpenuhi.
+ 
+=== KELUARAN ===
+1. Hasil Langkah 0 (konsep inti, subkonsep, miskonsepsi, interaksi utama).
+2. Produk sesuai format yang dipilih: kode HTML lengkap (A) atau
+   storyboard lengkap (B).
+3. Hasil checklist kualitas.
+4. Panduan singkat guru: cara memakai di kelas (urutan kegiatan, pertanyaan
+   pemantik lisan, dan cara menilai).
+Catatan pemakaian
+•	Format B menghasilkan storyboard yang dapat langsung dibawa ke Canva atau PowerPoint. Minta rincian slide demi slide jika diperlukan.
+•	Tulis konsep inti langsung di [INPUT] (misalnya "udara bergerak dari tekanan tinggi ke rendah akibat perubahan volume rongga dada") agar AI tidak melebar ke subtopik lain.
+•	Baca hasil Langkah 0 sebelum meminta produk lengkap. Koreksi di tahap perencanaan jauh lebih murah daripada memperbaiki produk jadi.
+Alur kerja yang disarankan untuk semua prompt
+6.	Pilih prompt sesuai tujuan pembelajaran (lihat tabel ringkasan).
+7.	Isi [INPUT] sespesifik mungkin: topik, tujuan, jenjang, dan konteks lokal.
+8.	Minta hasil Langkah 0 saja, lalu setujui atau koreksi.
+9.	Minta produk lengkap berdasarkan Langkah 0 yang sudah disetujui.
+10.	Minta pemeriksaan akurasi ulang, lalu verifikasi manual oleh guru atau rekan sejawat.
+11.	Uji coba terbatas di kelas, kumpulkan masukan siswa, dan perbaiki sebelum digunakan luas atau dipublikasikan.

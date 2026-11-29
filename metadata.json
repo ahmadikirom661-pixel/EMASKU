@@ -1,0 +1,6 @@
+{
+  "name": "Khalifatullah Fil 'Ard — Media Belajar PAI",
+  "description": "Media pembelajaran interaktif gamifikasi Pendidikan Agama Islam Kelas 9 Fase D SMP Negeri 1 Jombang tentang meneladani sifat Khalifatullah Fil 'Ard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
