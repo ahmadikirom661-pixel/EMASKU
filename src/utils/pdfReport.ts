@@ -1,5 +1,13 @@
 import { jsPDF } from 'jspdf';
 import type { BadgeConfig, GameConfig } from '../config/gameConfig';
+import type { StemExperimentRecord } from './stemModel';
+
+export interface StemWorksheetPdf {
+  independentVar: string;
+  dependentVar: string;
+  engineeringDesign: string;
+  conclusion: string;
+}
 
 export interface AnswerRecord {
   questionId: string;
@@ -33,6 +41,8 @@ export interface PdfReportInput {
   unlockedBadges: BadgeConfig[];
   levelProgress: Record<number, LevelProgressRecord>;
   answerHistory: AnswerRecord[];
+  stemExperiments?: StemExperimentRecord[];
+  stemWorksheet?: StemWorksheetPdf;
 }
 
 export function downloadStudentPdfReport(data: PdfReportInput) {
@@ -225,6 +235,72 @@ export function downloadStudentPdfReport(data: PdfReportInput) {
       addWrappedText(`   Pembahasan: ${item.explanation}`, margin + 2, 9, 'normal', [55, 65, 81]);
       y += 2;
     });
+  }
+
+  // Section 5: Lab STEM 3D & Rancangan Solusi
+  if (
+    (data.stemExperiments && data.stemExperiments.length > 0) ||
+    data.stemWorksheet?.engineeringDesign ||
+    data.stemWorksheet?.conclusion
+  ) {
+    y += 4;
+    addWrappedText(
+      '5. Rekam Data Lab STEM 3D (Data Simulasi) & Rancangan Solusi',
+      margin,
+      12,
+      'bold',
+      [4, 120, 87]
+    );
+    y += 1;
+
+    if (data.stemExperiments && data.stemExperiments.length > 0) {
+      data.stemExperiments.forEach((exp) => {
+        ensureSpace(10);
+        addWrappedText(
+          `Uji #${exp.trialNumber}: Plastik ${exp.inputs.plasticPerWeek} bks | Pohon ${exp.inputs.treeCount} | Panel Surya ${exp.inputs.solarAdoptionPct}% | Hemat Energi ${exp.inputs.energySavingPct}% -> CO2 Bersih ${exp.outputs.netEmissionKg} kg/hari | Indeks Tawazun ${exp.outputs.sustainabilityIndex}% (${exp.outputs.statusLabel})`,
+          margin + 2,
+          9,
+          'normal',
+          [30, 41, 35]
+        );
+      });
+      y += 2;
+    }
+
+    if (data.stemWorksheet) {
+      if (data.stemWorksheet.independentVar) {
+        addWrappedText(
+          `Variabel Bebas: ${data.stemWorksheet.independentVar}`,
+          margin + 2,
+          9.5,
+          'normal'
+        );
+      }
+      if (data.stemWorksheet.dependentVar) {
+        addWrappedText(
+          `Variabel Terikat: ${data.stemWorksheet.dependentVar}`,
+          margin + 2,
+          9.5,
+          'normal'
+        );
+      }
+      if (data.stemWorksheet.engineeringDesign) {
+        addWrappedText(
+          `Rancangan Solusi Sekolah: ${data.stemWorksheet.engineeringDesign}`,
+          margin + 2,
+          9.5,
+          'normal'
+        );
+      }
+      if (data.stemWorksheet.conclusion) {
+        addWrappedText(
+          `Kesimpulan STEM & Khalifah: ${data.stemWorksheet.conclusion}`,
+          margin + 2,
+          9.5,
+          'normal'
+        );
+      }
+    }
   }
 
   const safeTopic = data.config.topic.replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_|_$/g, '');

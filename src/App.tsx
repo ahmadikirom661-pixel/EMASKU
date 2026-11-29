@@ -13,6 +13,8 @@ import {
   ArrowLeft,
   CheckCircle2,
   AlertTriangle,
+  Box,
+  Globe,
 } from 'lucide-react';
 import {
   DEFAULT_GAME_CONFIG,
@@ -23,6 +25,14 @@ import {
 import { ChallengeCard } from './components/ChallengeViews';
 import { BadgeIcon, MascotAvatar } from './components/Illustrations';
 import { TeacherGuideView } from './components/TeacherGuideView';
+import { StemLabPage, type StemWorksheetState } from './components/StemLabPage';
+import { ShareWebsiteModal } from './components/ShareWebsiteModal';
+import {
+  DEFAULT_STEM_INPUTS,
+  type StemExperimentRecord,
+  type StemSimulationInputs,
+  type StemSimulationOutputs,
+} from './utils/stemModel';
 import {
   downloadStudentPdfReport,
   type AnswerRecord,
@@ -30,7 +40,14 @@ import {
 } from './utils/pdfReport';
 import { soundFX } from './utils/sound';
 
-type AppView = 'home' | 'play' | 'level-result' | 'final-report' | 'leaderboard' | 'teacher';
+type AppView =
+  | 'home'
+  | 'stem'
+  | 'play'
+  | 'level-result'
+  | 'final-report'
+  | 'leaderboard'
+  | 'teacher';
 
 interface LeaderboardEntry {
   id: string;
@@ -53,6 +70,8 @@ interface PersistedState {
   levelProgress: Record<number, LevelProgressRecord>;
   answerHistory: AnswerRecord[];
   muted: boolean;
+  stemExperiments: StemExperimentRecord[];
+  stemWorksheet: StemWorksheetState;
 }
 
 const STATE_STORAGE_KEY = 'pai_khalifah_state_v1';
@@ -72,6 +91,13 @@ function createInitialState(): PersistedState {
     levelProgress: {},
     answerHistory: [],
     muted: false,
+    stemExperiments: [],
+    stemWorksheet: {
+      independentVar: '',
+      dependentVar: '',
+      engineeringDesign: '',
+      conclusion: '',
+    },
   };
 }
 
@@ -118,6 +144,8 @@ export default function App() {
   const [view, setView] = useState<AppView>('home');
   const [formError, setFormError] = useState<string>('');
   const [showResetConfirm, setShowResetConfirm] = useState(false);
+  const [showShareModal, setShowShareModal] = useState(false);
+  const [stemInputs, setStemInputs] = useState<StemSimulationInputs>(DEFAULT_STEM_INPUTS);
 
   // Active level gameplay state
   const [activeLevelId, setActiveLevelId] = useState<number>(1);
@@ -486,6 +514,30 @@ export default function App() {
     setView('home');
   };
 
+  const handleAddStemExperiment = (
+    inputs: StemSimulationInputs,
+    outputs: StemSimulationOutputs
+  ) => {
+    setGameState((prev) => {
+      const nextTrial = prev.stemExperiments.length + 1;
+      const entry: StemExperimentRecord = {
+        id: `exp-${Date.now()}`,
+        trialNumber: nextTrial,
+        timestamp: new Date().toLocaleTimeString('id-ID', {
+          hour: '2-digit',
+          minute: '2-digit',
+        }),
+        inputs: { ...inputs },
+        outputs: { ...outputs },
+        note: '',
+      };
+      return {
+        ...prev,
+        stemExperiments: [...prev.stemExperiments, entry],
+      };
+    });
+  };
+
   const handleDownloadPdf = () => {
     downloadStudentPdfReport({
       config,
@@ -497,6 +549,8 @@ export default function App() {
       unlockedBadges: unlockedBadgesList,
       levelProgress: gameState.levelProgress,
       answerHistory: gameState.answerHistory,
+      stemExperiments: gameState.stemExperiments,
+      stemWorksheet: gameState.stemWorksheet,
     });
   };
 
@@ -544,7 +598,7 @@ export default function App() {
             {config.topic}
           </button>
 
-          {/* Zone 2: 4 Single-line Nav Links */}
+          {/* Zone 2: 5 Single-line Nav Links */}
           <nav
             aria-label="Navigasi Utama"
             className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600"
@@ -562,6 +616,17 @@ export default function App() {
             </button>
             <button
               type="button"
+              onClick={() => setView('stem')}
+              className={`whitespace-nowrap shrink-0 py-1 border-b-2 transition-colors ${
+                view === 'stem'
+                  ? 'border-emerald-700 text-emerald-900 font-semibold'
+                  : 'border-transparent hover:text-slate-900'
+              }`}
+            >
+              Lab STEM 3D
+            </button>
+            <button
+              type="button"
               onClick={() => setView('final-report')}
               className={`whitespace-nowrap shrink-0 py-1 border-b-2 transition-colors ${
                 view === 'final-report'
@@ -569,7 +634,7 @@ export default function App() {
                   : 'border-transparent hover:text-slate-900'
               }`}
             >
-              Laporan Hasil
+              Laporan
             </button>
             <button
               type="button"
@@ -632,6 +697,15 @@ export default function App() {
           </button>
           <button
             type="button"
+            onClick={() => setView('stem')}
+            className={`px-2 py-1 whitespace-nowrap shrink-0 ${
+              view === 'stem' ? 'text-emerald-800 font-semibold' : ''
+            }`}
+          >
+            Lab STEM 3D
+          </button>
+          <button
+            type="button"
             onClick={() => setView('final-report')}
             className={`px-2 py-1 whitespace-nowrap shrink-0 ${
               view === 'final-report' ? 'text-emerald-800 font-semibold' : ''
@@ -646,7 +720,7 @@ export default function App() {
               view === 'leaderboard' ? 'text-emerald-800 font-semibold' : ''
             }`}
           >
-            Papan Skor
+            Skor
           </button>
           <button
             type="button"
@@ -655,12 +729,12 @@ export default function App() {
               view === 'teacher' ? 'text-emerald-800 font-semibold' : ''
             }`}
           >
-            Panduan Guru
+            Guru
           </button>
         </div>
       </header>
 
-      {/* Workspace Utility Bar (Sound & Reset, outside Header contract) */}
+      {/* Workspace Utility Bar (Share, Sound & Reset, outside Header contract) */}
       <div className="max-w-[1160px] w-full mx-auto px-4 sm:px-6 pt-4 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500">
         <div className="flex flex-wrap items-center gap-2">
           <span className="font-medium text-slate-700">{config.schoolName}</span>
@@ -669,7 +743,15 @@ export default function App() {
           <span aria-hidden="true">·</span>
           <span>{config.subject}</span>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
+          <button
+            type="button"
+            onClick={() => setShowShareModal(true)}
+            className="inline-flex items-center gap-1.5 text-emerald-800 font-medium hover:text-emerald-950 py-1 px-2 rounded-lg hover:bg-white border border-transparent hover:border-slate-200 transition-colors whitespace-nowrap"
+          >
+            <Globe className="w-3.5 h-3.5" />
+            <span>Bagikan Website</span>
+          </button>
           <button
             type="button"
             onClick={() =>
@@ -806,6 +888,14 @@ export default function App() {
                     <Play className="w-4 h-4" />
                     <span>Mulai Level {gameState.unlockedLevel}</span>
                   </button>
+                  <button
+                    type="button"
+                    onClick={() => setView('stem')}
+                    className="min-h-[46px] inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-emerald-700/30 bg-emerald-50/70 text-emerald-900 text-sm font-semibold hover:bg-emerald-100/70 transition-colors whitespace-nowrap"
+                  >
+                    <Box className="w-4 h-4 text-emerald-700" />
+                    <span>Buka Lab STEM 3D</span>
+                  </button>
                   {gameState.answerHistory.length > 0 && (
                     <button
                       type="button"
@@ -813,7 +903,7 @@ export default function App() {
                       className="min-h-[46px] inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-slate-200 bg-white text-slate-800 text-sm font-semibold hover:bg-slate-50 transition-colors whitespace-nowrap"
                     >
                       <Download className="w-4 h-4" />
-                      <span>Laporan & Unduh PDF</span>
+                      <span>Laporan PDF</span>
                     </button>
                   )}
                 </div>
@@ -1471,6 +1561,24 @@ export default function App() {
           </div>
         )}
 
+        {/* ==================== VIEW: STEM 3D LAB ==================== */}
+        {view === 'stem' && (
+          <StemLabPage
+            inputs={stemInputs}
+            onChangeInputs={setStemInputs}
+            experiments={gameState.stemExperiments}
+            onAddExperiment={handleAddStemExperiment}
+            onClearExperiments={() =>
+              setGameState((prev) => ({ ...prev, stemExperiments: [] }))
+            }
+            worksheet={gameState.stemWorksheet}
+            onChangeWorksheet={(nextWs) =>
+              setGameState((prev) => ({ ...prev, stemWorksheet: nextWs }))
+            }
+            onDownloadPdf={handleDownloadPdf}
+          />
+        )}
+
         {/* ==================== VIEW: TEACHER GUIDE & EDITOR ==================== */}
         {view === 'teacher' && (
           <TeacherGuideView
@@ -1492,6 +1600,14 @@ export default function App() {
           </div>
         </div>
       </footer>
+
+      {/* Share Online Website Modal */}
+      <ShareWebsiteModal
+        isOpen={showShareModal}
+        onClose={() => setShowShareModal(false)}
+        schoolName={config.schoolName}
+        topic={config.topic}
+      />
 
       {/* Reset Confirmation Modal (No window.confirm) */}
       {showResetConfirm && (

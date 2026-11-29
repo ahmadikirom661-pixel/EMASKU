@@ -4,11 +4,16 @@ import {
   XCircle,
   Lightbulb,
   ArrowRight,
-  RotateCcw,
-  SlidersHorizontal,
+  Box,
 } from 'lucide-react';
 import type { ChallengeItem } from '../config/gameConfig';
 import { ChallengeIllustration } from './Illustrations';
+import { Ecosystem3DLab } from './Ecosystem3DLab';
+import {
+  computeStemSimulation,
+  DEFAULT_STEM_INPUTS,
+  type StemSimulationInputs,
+} from '../utils/stemModel';
 
 interface ChallengeViewProps {
   challenge: ChallengeItem;
@@ -58,42 +63,17 @@ export function ChallengeCard({
     return shuffleArray(challenge.pairs.map((p) => ({ id: p.id, text: p.right })));
   }, [challenge.id, challenge.pairs]);
 
-  // Simulation slider state
-  const initialSimValues = useMemo(() => {
-    const init: Record<string, number> = {};
-    if (challenge.simulation) {
-      for (const s of challenge.simulation.sliders) {
-        init[s.id] = s.defaultValue;
-      }
-    }
-    return init;
-  }, [challenge.id, challenge.simulation]);
+  // Simulation 3D STEM state
+  const [stemSimInputs, setStemSimInputs] = useState<StemSimulationInputs>(DEFAULT_STEM_INPUTS);
 
-  const [simValues, setSimValues] = useState<Record<string, number>>(initialSimValues);
-
-  // Compute live ecosystem metrics for simulation
   const simMetrics = useMemo(() => {
-    if (!challenge.simulation) return null;
-    let totalScore = 0;
-    for (const s of challenge.simulation.sliders) {
-      const val = simValues[s.id] ?? s.defaultValue;
-      const ratio = (val - s.min) / (s.max - s.min || 1);
-      const score = s.positiveDirection === 'higher' ? ratio : 1 - ratio;
-      totalScore += score;
-    }
-    const sustainabilityIndex = Math.round((totalScore / challenge.simulation.sliders.length) * 100);
-    const statusLabel =
-      sustainabilityIndex >= 80
-        ? 'LESTARI (TAWAZUN)'
-        : sustainabilityIndex >= 55
-        ? 'PERLU PERBAIKAN'
-        : 'RAWAN KERUSAKAN (FASAD)';
+    const out = computeStemSimulation(stemSimInputs);
     return {
-      sustainabilityIndex,
-      statusLabel,
-      isBalanced: sustainabilityIndex >= 80,
+      sustainabilityIndex: out.sustainabilityIndex,
+      statusLabel: out.statusLabel,
+      isBalanced: out.sustainabilityIndex >= 80,
     };
-  }, [challenge.simulation, simValues]);
+  }, [stemSimInputs]);
 
   const handleSubmitMcq = () => {
     if (selectedOption === null || !challenge.options || challenge.correctIndex === undefined) return;
@@ -450,101 +430,28 @@ export function ChallengeCard({
           </div>
         )}
 
-        {/* 5. Interactive Simulation */}
+        {/* 5. Interactive 3D STEM Simulation */}
         {challenge.type === 'simulation' && challenge.simulation && simMetrics && (
           <div className="space-y-5">
-            <div className="bg-[#F4F8F5] border border-emerald-900/10 rounded-xl p-4 sm:p-5">
-              <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div className="bg-[#F4F8F5] border border-emerald-900/10 rounded-xl p-4 sm:p-5 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2 text-sm font-semibold text-emerald-900">
-                  <SlidersHorizontal className="w-4 h-4 text-emerald-700" />
-                  <span>Panel Simulasi Ekosistem Sekolah</span>
+                  <Box className="w-4 h-4 text-emerald-700" />
+                  <span>Simulasi STEM 3D Interaktif: Ekosistem Sekolah</span>
                 </div>
-                <button
-                  type="button"
-                  disabled={hasAnswered}
-                  onClick={() => setSimValues(initialSimValues)}
-                  className="inline-flex items-center gap-1 text-xs font-medium text-slate-600 hover:text-slate-900 disabled:opacity-40"
-                >
-                  <RotateCcw className="w-3.5 h-3.5" />
-                  Reset Slider
-                </button>
-              </div>
-              <p className="text-sm text-slate-700 mb-4">{challenge.simulation.scenario}</p>
-
-              {/* Live Sustainability Readout */}
-              <div className="bg-white border border-slate-200 rounded-xl p-4 mb-4">
-                <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                  <span className="text-xs font-medium text-slate-500">
-                    Indeks Kelestarian Lingkungan (Data Simulasi)
-                  </span>
-                  <span
-                    className={`text-xs font-semibold ${
-                      simMetrics.sustainabilityIndex >= 80
-                        ? 'text-emerald-700'
-                        : simMetrics.sustainabilityIndex >= 55
-                        ? 'text-amber-700'
-                        : 'text-red-700'
-                    }`}
-                  >
-                    {simMetrics.statusLabel}
-                  </span>
-                </div>
-                <div className="flex items-center gap-3">
-                  <div className="flex-1 h-3 bg-slate-100 rounded-full overflow-hidden">
-                    <div
-                      className={`h-full transition-all duration-200 ${
-                        simMetrics.sustainabilityIndex >= 80
-                          ? 'bg-emerald-600'
-                          : simMetrics.sustainabilityIndex >= 55
-                          ? 'bg-amber-500'
-                          : 'bg-red-500'
-                      }`}
-                      style={{ width: `${simMetrics.sustainabilityIndex}%` }}
-                    />
-                  </div>
-                  <span className="font-mono-num text-base font-semibold text-slate-900 w-12 text-right">
-                    {simMetrics.sustainabilityIndex}%
-                  </span>
-                </div>
-                <p className="mt-2 text-xs text-slate-500">
+                <span className="text-xs font-medium text-slate-600">
                   {challenge.simulation.targetDescription}
-                </p>
+                </span>
               </div>
+              <p className="text-sm text-slate-700">{challenge.simulation.scenario}</p>
 
-              {/* Sliders */}
-              <div className="space-y-4">
-                {challenge.simulation.sliders.map((slider) => {
-                  const val = simValues[slider.id] ?? slider.defaultValue;
-                  return (
-                    <div key={slider.id}>
-                      <div className="flex items-center justify-between text-sm mb-1">
-                        <label htmlFor={`sim-${slider.id}`} className="font-medium text-slate-800">
-                          {slider.label}
-                        </label>
-                        <span className="font-mono-num text-xs font-semibold text-emerald-800">
-                          {val} {slider.unit}
-                        </span>
-                      </div>
-                      <input
-                        id={`sim-${slider.id}`}
-                        type="range"
-                        min={slider.min}
-                        max={slider.max}
-                        step={slider.step}
-                        value={val}
-                        disabled={hasAnswered}
-                        onChange={(e) =>
-                          setSimValues((prev) => ({
-                            ...prev,
-                            [slider.id]: Number(e.target.value),
-                          }))
-                        }
-                        className="w-full accent-emerald-700 cursor-pointer h-2 bg-slate-200 rounded-lg"
-                      />
-                    </div>
-                  );
-                })}
-              </div>
+              <Ecosystem3DLab
+                inputs={stemSimInputs}
+                onChangeInputs={(next) => {
+                  if (!hasAnswered) setStemSimInputs(next);
+                }}
+                compact
+              />
             </div>
 
             {/* Follow-up Analysis Question */}
