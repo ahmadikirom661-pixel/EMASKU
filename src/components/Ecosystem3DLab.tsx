@@ -79,8 +79,8 @@ const _colorHealthy = new THREE.Color(0x0ea5e9);
 const _colorMid = new THREE.Color(0x47968a);
 const _colorPolluted = new THREE.Color(0x7c6f5b);
 const _tempColor = new THREE.Color();
-const _skyClear = new THREE.Color(0xdbeee4);
-const _skySmog = new THREE.Color(0xc9cbc6);
+const _skyClear = new THREE.Color(0xcfe9f7);
+const _skySmog = new THREE.Color(0xc2c6c3);
 const _beaconGreen = new THREE.Color(0x10b981);
 const _beaconAmber = new THREE.Color(0xf59e0b);
 const _beaconRed = new THREE.Color(0xef4444);
@@ -648,6 +648,59 @@ export function Ecosystem3DLab({
     const particles = new THREE.Points(particleGeo, particleMat);
     scene.add(particles);
 
+    // ================= 8. COLORFUL BLOOMING FLOWERS (INSTANCED) =================
+    const MAX_FLOWERS = 48;
+    const flowerGeo = trackGeo(new THREE.DodecahedronGeometry(0.16, 0));
+    const flowerMat = trackMat(
+      new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.55, metalness: 0.05 })
+    );
+    const flowerInstances = new THREE.InstancedMesh(flowerGeo, flowerMat, MAX_FLOWERS);
+    const flowerPalette = [0xf59e0b, 0xf43f5e, 0x38bdf8, 0xa855f7, 0xfb923c];
+    for (let i = 0; i < MAX_FLOWERS; i++) {
+      const ang = (i / MAX_FLOWERS) * Math.PI * 2 + (i % 3) * 0.2;
+      const rad = 4.6 + (i % 5) * 0.9;
+      const fx = -2.4 + Math.cos(ang) * rad;
+      const fz = -1.5 + Math.sin(ang) * rad;
+      _dummy.position.set(fx, 0.16, fz);
+      _dummy.rotation.set(0, i * 0.7, 0);
+      _dummy.scale.setScalar(0.85 + (i % 3) * 0.2);
+      _dummy.updateMatrix();
+      flowerInstances.setMatrixAt(i, _dummy.matrix);
+      _tempColor.setHex(flowerPalette[i % flowerPalette.length]);
+      flowerInstances.setColorAt(i, _tempColor);
+    }
+    flowerInstances.instanceMatrix.needsUpdate = true;
+    if (flowerInstances.instanceColor) flowerInstances.instanceColor.needsUpdate = true;
+    flowerInstances.computeBoundingSphere();
+    scene.add(flowerInstances);
+
+    // ================= 9. FLOATING STYLIZED CLOUDS =================
+    const cloudMat = trackMat(
+      new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.9, metalness: 0 })
+    );
+    const cloudPuffGeo = trackGeo(new THREE.SphereGeometry(0.95, 12, 10));
+    const clouds: { group: THREE.Group; baseX: number; speed: number }[] = [];
+    const cloudConfigs: [number, number, number, number, number][] = [
+      [-10, 9.2, -10, 1.0, 0.28],
+      [2, 10.4, -13, 1.25, 0.2],
+      [11, 8.8, -7, 0.9, 0.34],
+    ];
+    cloudConfigs.forEach(([cx, cy, cz, cs, cSpeed]) => {
+      const cGroup = new THREE.Group();
+      cGroup.position.set(cx, cy, cz);
+      cGroup.scale.setScalar(cs);
+      const p1 = new THREE.Mesh(cloudPuffGeo, cloudMat);
+      const p2 = new THREE.Mesh(cloudPuffGeo, cloudMat);
+      p2.position.set(0.9, -0.15, 0.1);
+      p2.scale.setScalar(0.78);
+      const p3 = new THREE.Mesh(cloudPuffGeo, cloudMat);
+      p3.position.set(-0.85, -0.2, -0.1);
+      p3.scale.setScalar(0.72);
+      cGroup.add(p1, p2, p3);
+      scene.add(cGroup);
+      clouds.push({ group: cGroup, baseX: cx, speed: cSpeed });
+    });
+
     // Pre-warm shaders on GPU
     if (!isSoftwareGl) {
       renderer.compile(scene, camera);
@@ -748,10 +801,21 @@ export function Ecosystem3DLab({
       const curIn = inputsRef.current;
       const curOut = outputsRef.current;
 
-      // 1. Update visible trees & plastic debris count cleanly
+      // 1. Update visible trees, flowers & plastic debris count cleanly
       trunkInstances.count = Math.min(MAX_TREES, Math.max(5, Math.round(curIn.treeCount)));
       canopyInstances.count = trunkInstances.count;
+      flowerInstances.count = Math.min(
+        MAX_FLOWERS,
+        Math.max(4, Math.round((curOut.sustainabilityIndex / 100) * MAX_FLOWERS))
+      );
       debrisInstances.count = Math.min(MAX_DEBRIS, Math.round(curIn.plasticPerWeek * 2));
+
+      if (!prefersReducedMotion) {
+        clouds.forEach((c) => {
+          c.group.position.x += delta * c.speed;
+          if (c.group.position.x > 18) c.group.position.x = -18;
+        });
+      }
 
       // 2. Solar panels visibility & glow
       const activePanels = Math.ceil((curIn.solarAdoptionPct / 100) * solarPanels.length);

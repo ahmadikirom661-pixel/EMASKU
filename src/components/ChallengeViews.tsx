@@ -187,12 +187,65 @@ export function ChallengeCard({
     }
   };
 
+  const levelThemeMap: Record<
+    number,
+    {
+      cardBorder: string;
+      conceptText: string;
+      btnBg: string;
+      selectedOpt: string;
+      hoverOpt: string;
+      selectedBadge: string;
+    }
+  > = {
+    1: {
+      cardBorder: 'border-sky-200',
+      conceptText: 'text-sky-700',
+      btnBg: 'bg-sky-600 hover:bg-sky-700',
+      selectedOpt: 'border-sky-600 bg-sky-50/90 text-sky-950 font-medium ring-1 ring-sky-600',
+      hoverOpt: 'hover:border-sky-500 hover:bg-sky-50/50',
+      selectedBadge: 'bg-sky-600 text-white',
+    },
+    2: {
+      cardBorder: 'border-amber-200',
+      conceptText: 'text-amber-700',
+      btnBg: 'bg-amber-600 hover:bg-amber-700',
+      selectedOpt: 'border-amber-600 bg-amber-50/90 text-amber-950 font-medium ring-1 ring-amber-600',
+      hoverOpt: 'hover:border-amber-500 hover:bg-amber-50/50',
+      selectedBadge: 'bg-amber-600 text-white',
+    },
+    3: {
+      cardBorder: 'border-emerald-200',
+      conceptText: 'text-emerald-700',
+      btnBg: 'bg-emerald-700 hover:bg-emerald-800',
+      selectedOpt: 'border-emerald-700 bg-emerald-50/90 text-emerald-950 font-medium ring-1 ring-emerald-700',
+      hoverOpt: 'hover:border-emerald-600 hover:bg-emerald-50/50',
+      selectedBadge: 'bg-emerald-700 text-white',
+    },
+    4: {
+      cardBorder: 'border-indigo-200',
+      conceptText: 'text-indigo-700',
+      btnBg: 'bg-indigo-600 hover:bg-indigo-700',
+      selectedOpt: 'border-indigo-600 bg-indigo-50/90 text-indigo-950 font-medium ring-1 ring-indigo-600',
+      hoverOpt: 'hover:border-indigo-500 hover:bg-indigo-50/50',
+      selectedBadge: 'bg-indigo-600 text-white',
+    },
+  };
+  const cardTheme = levelThemeMap[challenge.levelId] || levelThemeMap[3];
+
+  const idleLetterPalette = [
+    'bg-sky-100 text-sky-800',
+    'bg-amber-100 text-amber-800',
+    'bg-emerald-100 text-emerald-800',
+    'bg-indigo-100 text-indigo-800',
+  ];
+
   return (
-    <div className="bg-white border border-emerald-950/10 rounded-2xl p-5 sm:p-7 shadow-sm animate-pop-in">
+    <div className={`bg-white border ${cardTheme.cardBorder} rounded-2xl p-5 sm:p-7 shadow-sm animate-pop-in`}>
       {/* Unboxed Metadata Line (Zero-Pill Discipline) */}
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 pb-4 border-b border-slate-100">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="font-medium text-emerald-800">{challenge.concept}</span>
+          <span className={`font-semibold ${cardTheme.conceptText}`}>{challenge.concept}</span>
           <span aria-hidden="true">·</span>
           <span>{typeLabelMap[challenge.type]}</span>
           <span aria-hidden="true">·</span>
@@ -258,8 +311,7 @@ export function ChallengeCard({
               {challenge.options.map((opt, idx) => {
                 const isSelected = selectedOption === idx;
                 const isAnswerKey = idx === challenge.correctIndex;
-                let stateClass =
-                  'border-slate-200 bg-white hover:border-emerald-600 hover:bg-emerald-50/40 text-slate-800';
+                let stateClass = `border-slate-200 bg-white ${cardTheme.hoverOpt} text-slate-800`;
 
                 if (hasAnswered) {
                   if (isAnswerKey) {
@@ -270,10 +322,18 @@ export function ChallengeCard({
                     stateClass = 'border-slate-200 bg-slate-50/60 text-slate-500';
                   }
                 } else if (isSelected) {
-                  stateClass = 'border-emerald-700 bg-emerald-50/80 text-emerald-950 font-medium ring-1 ring-emerald-700';
+                  stateClass = cardTheme.selectedOpt;
                 }
 
                 const letter = String.fromCharCode(65 + idx);
+                const letterClass =
+                  hasAnswered && isAnswerKey
+                    ? 'bg-emerald-700 text-white'
+                    : hasAnswered && isSelected && !isAnswerKey
+                    ? 'bg-red-600 text-white'
+                    : isSelected
+                    ? cardTheme.selectedBadge
+                    : idleLetterPalette[idx % idleLetterPalette.length];
                 return (
                   <button
                     key={idx}
@@ -283,11 +343,7 @@ export function ChallengeCard({
                     className={`w-full min-h-[48px] text-left px-4 py-3.5 rounded-xl border transition-colors flex items-start gap-3 ${stateClass}`}
                   >
                     <span
-                      className={`w-6 h-6 rounded-md text-xs font-mono-num font-semibold flex items-center justify-center shrink-0 mt-0.5 ${
-                        isSelected || (hasAnswered && isAnswerKey)
-                          ? 'bg-emerald-700 text-white'
-                          : 'bg-slate-100 text-slate-700'
-                      }`}
+                      className={`w-7 h-7 rounded-lg text-xs font-mono-num font-bold flex items-center justify-center shrink-0 mt-0.5 ${letterClass}`}
                     >
                       {letter}
                     </span>
@@ -529,7 +585,7 @@ export function ChallengeCard({
             type="button"
             disabled={!canSubmit}
             onClick={handlePrimarySubmit}
-            className="min-h-[44px] px-6 py-2.5 rounded-xl bg-emerald-700 text-white font-semibold text-sm hover:bg-emerald-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors whitespace-nowrap"
+            className={`min-h-[44px] px-6 py-2.5 rounded-xl text-white font-semibold text-sm disabled:opacity-40 disabled:cursor-not-allowed transition-colors whitespace-nowrap ${cardTheme.btnBg}`}
           >
             Periksa Jawaban
           </button>
@@ -537,7 +593,7 @@ export function ChallengeCard({
           <button
             type="button"
             onClick={onNext}
-            className="min-h-[44px] inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-emerald-700 text-white font-semibold text-sm hover:bg-emerald-800 transition-colors whitespace-nowrap"
+            className={`min-h-[44px] inline-flex items-center gap-2 px-6 py-2.5 rounded-xl text-white font-semibold text-sm transition-colors whitespace-nowrap ${cardTheme.btnBg}`}
           >
             <span>Lanjut</span>
             <ArrowRight className="w-4 h-4" />

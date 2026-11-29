@@ -27,6 +27,7 @@ import { BadgeIcon, MascotAvatar } from './components/Illustrations';
 import { TeacherGuideView } from './components/TeacherGuideView';
 import { StemLabPage, type StemWorksheetState } from './components/StemLabPage';
 import { ShareWebsiteModal } from './components/ShareWebsiteModal';
+import { ConfettiBurst } from './components/ConfettiBurst';
 import {
   DEFAULT_STEM_INPUTS,
   type StemExperimentRecord,
@@ -39,6 +40,64 @@ import {
   type LevelProgressRecord,
 } from './utils/pdfReport';
 import { soundFX } from './utils/sound';
+
+const LEVEL_THEMES: Record<
+  number,
+  {
+    cardBg: string;
+    cardBorder: string;
+    kickerText: string;
+    btnBg: string;
+    barBg: string;
+    bannerBg: string;
+    bannerBorder: string;
+  }
+> = {
+  1: {
+    cardBg: 'bg-gradient-to-br from-white to-sky-50/70',
+    cardBorder: 'border-sky-200/80',
+    kickerText: 'text-sky-700',
+    btnBg: 'bg-sky-600 hover:bg-sky-700',
+    barBg: 'bg-sky-600',
+    bannerBg: 'bg-sky-50',
+    bannerBorder: 'border-sky-200',
+  },
+  2: {
+    cardBg: 'bg-gradient-to-br from-white to-amber-50/70',
+    cardBorder: 'border-amber-200/80',
+    kickerText: 'text-amber-700',
+    btnBg: 'bg-amber-600 hover:bg-amber-700',
+    barBg: 'bg-amber-600',
+    bannerBg: 'bg-amber-50',
+    bannerBorder: 'border-amber-200',
+  },
+  3: {
+    cardBg: 'bg-gradient-to-br from-white to-emerald-50/70',
+    cardBorder: 'border-emerald-200/80',
+    kickerText: 'text-emerald-700',
+    btnBg: 'bg-emerald-700 hover:bg-emerald-800',
+    barBg: 'bg-emerald-700',
+    bannerBg: 'bg-emerald-50',
+    bannerBorder: 'border-emerald-200',
+  },
+  4: {
+    cardBg: 'bg-gradient-to-br from-white to-indigo-50/70',
+    cardBorder: 'border-indigo-200/80',
+    kickerText: 'text-indigo-700',
+    btnBg: 'bg-indigo-600 hover:bg-indigo-700',
+    barBg: 'bg-indigo-600',
+    bannerBg: 'bg-indigo-50',
+    bannerBorder: 'border-indigo-200',
+  },
+};
+
+const BADGE_CARD_STYLES: Record<string, string> = {
+  seedling: 'bg-emerald-50/80 border-emerald-200',
+  flame: 'bg-orange-50/80 border-orange-200',
+  star: 'bg-amber-50/80 border-amber-200',
+  globe: 'bg-sky-50/80 border-sky-200',
+  crown: 'bg-indigo-50/80 border-indigo-200',
+};
 
 type AppView =
   | 'home'
@@ -145,6 +204,7 @@ export default function App() {
   const [formError, setFormError] = useState<string>('');
   const [showResetConfirm, setShowResetConfirm] = useState(false);
   const [showShareModal, setShowShareModal] = useState(false);
+  const [showConfetti, setShowConfetti] = useState(false);
   const [stemInputs, setStemInputs] = useState<StemSimulationInputs>(DEFAULT_STEM_INPUTS);
 
   // Active level gameplay state
@@ -444,6 +504,8 @@ export default function App() {
 
       if (passed) {
         soundFX.playLevelUp();
+        setShowConfetti(true);
+        setTimeout(() => setShowConfetti(false), 3200);
       }
 
       setGameState((prev) => {
@@ -585,15 +647,15 @@ export default function App() {
   const currentQuestion = levelQueue[qIndex];
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8FAF7] text-[#13211A]">
+    <div className="min-h-screen flex flex-col bg-transparent text-[#13211A]">
       {/* Strict 3-Zone Top Bar Contract */}
-      <header className="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-emerald-950/10">
+      <header className="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-emerald-950/10">
         <div className="max-w-[1160px] mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-8">
           {/* Zone 1: Single-line Brand Wordmark */}
           <button
             type="button"
             onClick={() => setView('home')}
-            className="font-display text-lg sm:text-xl font-bold tracking-tight text-emerald-900 whitespace-nowrap shrink-0 text-left"
+            className="font-display text-lg sm:text-xl font-bold tracking-tight bg-gradient-to-r from-emerald-800 via-teal-700 to-sky-700 bg-clip-text text-transparent whitespace-nowrap shrink-0 text-left"
           >
             {config.topic}
           </button>
@@ -608,8 +670,8 @@ export default function App() {
               onClick={() => setView('home')}
               className={`whitespace-nowrap shrink-0 py-1 border-b-2 transition-colors ${
                 view === 'home'
-                  ? 'border-emerald-700 text-emerald-900 font-semibold'
-                  : 'border-transparent hover:text-slate-900'
+                  ? 'border-emerald-600 text-emerald-800 font-semibold'
+                  : 'border-transparent hover:text-emerald-800'
               }`}
             >
               Beranda
@@ -619,8 +681,8 @@ export default function App() {
               onClick={() => setView('stem')}
               className={`whitespace-nowrap shrink-0 py-1 border-b-2 transition-colors ${
                 view === 'stem'
-                  ? 'border-emerald-700 text-emerald-900 font-semibold'
-                  : 'border-transparent hover:text-slate-900'
+                  ? 'border-sky-600 text-sky-700 font-semibold'
+                  : 'border-transparent hover:text-sky-700'
               }`}
             >
               Lab STEM 3D
@@ -630,8 +692,8 @@ export default function App() {
               onClick={() => setView('final-report')}
               className={`whitespace-nowrap shrink-0 py-1 border-b-2 transition-colors ${
                 view === 'final-report'
-                  ? 'border-emerald-700 text-emerald-900 font-semibold'
-                  : 'border-transparent hover:text-slate-900'
+                  ? 'border-indigo-600 text-indigo-700 font-semibold'
+                  : 'border-transparent hover:text-indigo-700'
               }`}
             >
               Laporan
@@ -641,8 +703,8 @@ export default function App() {
               onClick={() => setView('leaderboard')}
               className={`whitespace-nowrap shrink-0 py-1 border-b-2 transition-colors ${
                 view === 'leaderboard'
-                  ? 'border-emerald-700 text-emerald-900 font-semibold'
-                  : 'border-transparent hover:text-slate-900'
+                  ? 'border-amber-500 text-amber-700 font-semibold'
+                  : 'border-transparent hover:text-amber-700'
               }`}
             >
               Papan Skor
@@ -652,8 +714,8 @@ export default function App() {
               onClick={() => setView('teacher')}
               className={`whitespace-nowrap shrink-0 py-1 border-b-2 transition-colors ${
                 view === 'teacher'
-                  ? 'border-emerald-700 text-emerald-900 font-semibold'
-                  : 'border-transparent hover:text-slate-900'
+                  ? 'border-teal-600 text-teal-800 font-semibold'
+                  : 'border-transparent hover:text-teal-800'
               }`}
             >
               Panduan Guru
@@ -673,7 +735,7 @@ export default function App() {
                   startLevel(gameState.unlockedLevel);
                 }
               }}
-              className="min-h-[40px] px-4 py-2 rounded-xl bg-emerald-700 text-white text-xs sm:text-sm font-semibold hover:bg-emerald-800 transition-colors whitespace-nowrap shrink-0"
+              className="min-h-[40px] px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white text-xs sm:text-sm font-semibold hover:from-emerald-700 hover:to-teal-700 transition-colors whitespace-nowrap shrink-0 shadow-sm"
             >
               {view === 'play'
                 ? 'Peta Level'
@@ -747,7 +809,7 @@ export default function App() {
           <button
             type="button"
             onClick={() => setShowShareModal(true)}
-            className="inline-flex items-center gap-1.5 text-emerald-800 font-medium hover:text-emerald-950 py-1 px-2 rounded-lg hover:bg-white border border-transparent hover:border-slate-200 transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 text-sky-700 font-medium hover:text-sky-900 py-1 px-2.5 rounded-lg bg-sky-50/80 hover:bg-sky-100/80 border border-sky-200/70 transition-colors whitespace-nowrap"
           >
             <Globe className="w-3.5 h-3.5" />
             <span>Bagikan Website</span>
@@ -757,7 +819,7 @@ export default function App() {
             onClick={() =>
               setGameState((prev) => ({ ...prev, muted: !prev.muted }))
             }
-            className="inline-flex items-center gap-1.5 text-slate-600 hover:text-slate-900 py-1 px-2 rounded-lg hover:bg-white border border-transparent hover:border-slate-200 transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 text-amber-800 font-medium hover:text-amber-950 py-1 px-2.5 rounded-lg bg-amber-50/80 hover:bg-amber-100/80 border border-amber-200/70 transition-colors whitespace-nowrap"
           >
             {gameState.muted ? (
               <VolumeX className="w-3.5 h-3.5" />
@@ -769,7 +831,7 @@ export default function App() {
           <button
             type="button"
             onClick={() => setShowResetConfirm(true)}
-            className="inline-flex items-center gap-1.5 text-slate-600 hover:text-red-700 py-1 px-2 rounded-lg hover:bg-white border border-transparent hover:border-slate-200 transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 text-slate-600 hover:text-rose-700 py-1 px-2.5 rounded-lg hover:bg-rose-50 border border-transparent hover:border-rose-200 transition-colors whitespace-nowrap"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>Mulai Ulang</span>
@@ -785,13 +847,16 @@ export default function App() {
             {/* Hero 2-Column Split */}
             <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
               {/* Left Column: Intro & Student Identity */}
-              <div className="lg:col-span-7 bg-white border border-emerald-950/10 rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+              <div className="lg:col-span-7 bg-gradient-to-br from-white via-white to-sky-50/70 border border-emerald-200/70 rounded-2xl p-6 sm:p-8 flex flex-col justify-between shadow-sm">
                 <div>
-                  <div className="text-xs font-medium text-emerald-800">
+                  <div className="text-xs font-semibold text-sky-700">
                     Media Pembelajaran Interaktif · {config.estimatedDuration}
                   </div>
                   <h1 className="text-3xl sm:text-4xl font-bold text-slate-900 mt-2 leading-tight [text-wrap:balance]">
-                    Meneladani Sifat {config.topic}
+                    Meneladani Sifat{' '}
+                    <span className="bg-gradient-to-r from-emerald-700 via-teal-600 to-sky-600 bg-clip-text text-transparent">
+                      {config.topic}
+                    </span>
                   </h1>
                   <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
                     {config.learningObjectives[0]} {config.learningObjectives[2]}
@@ -883,7 +948,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => startLevel(gameState.unlockedLevel)}
-                    className="min-h-[46px] inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-700 text-white text-sm font-semibold hover:bg-emerald-800 transition-colors whitespace-nowrap"
+                    className="min-h-[46px] inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white text-sm font-semibold hover:from-emerald-700 hover:to-teal-700 transition-colors whitespace-nowrap shadow-sm"
                   >
                     <Play className="w-4 h-4" />
                     <span>Mulai Level {gameState.unlockedLevel}</span>
@@ -891,77 +956,77 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => setView('stem')}
-                    className="min-h-[46px] inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-emerald-700/30 bg-emerald-50/70 text-emerald-900 text-sm font-semibold hover:bg-emerald-100/70 transition-colors whitespace-nowrap"
+                    className="min-h-[46px] inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-sky-300 bg-sky-50 text-sky-900 text-sm font-semibold hover:bg-sky-100 transition-colors whitespace-nowrap"
                   >
-                    <Box className="w-4 h-4 text-emerald-700" />
+                    <Box className="w-4 h-4 text-sky-700" />
                     <span>Buka Lab STEM 3D</span>
                   </button>
                   {gameState.answerHistory.length > 0 && (
                     <button
                       type="button"
                       onClick={() => setView('final-report')}
-                      className="min-h-[46px] inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-slate-200 bg-white text-slate-800 text-sm font-semibold hover:bg-slate-50 transition-colors whitespace-nowrap"
+                      className="min-h-[46px] inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-amber-300 bg-amber-50 text-amber-900 text-sm font-semibold hover:bg-amber-100 transition-colors whitespace-nowrap"
                     >
-                      <Download className="w-4 h-4" />
+                      <Download className="w-4 h-4 text-amber-700" />
                       <span>Laporan PDF</span>
                     </button>
                   )}
                 </div>
               </div>
 
-              {/* Right Column: Mascot Briefing & Personal Stats */}
-              <div className="lg:col-span-5 bg-[#EFF5EF] border border-emerald-950/10 rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+              {/* Right Column: Vibrant Mascot Briefing & Personal Stats */}
+              <div className="lg:col-span-5 bg-gradient-to-br from-emerald-700 via-teal-700 to-sky-700 text-white rounded-2xl p-6 sm:p-8 flex flex-col justify-between shadow-sm">
                 <div>
                   <div className="flex items-center gap-4">
                     <div className="animate-float-slow shrink-0">
                       <MascotAvatar mood="happy" className="w-16 h-16" />
                     </div>
                     <div>
-                      <div className="text-xs font-medium text-emerald-800">
+                      <div className="text-xs font-medium text-emerald-100">
                         {config.mascotName} · {config.mascotRole}
                       </div>
-                      <h2 className="text-lg font-bold text-slate-900">
+                      <h2 className="text-lg font-bold text-white">
                         Assalamu’alaikum, Penjaga Bumi!
                       </h2>
                     </div>
                   </div>
-                  <p className="mt-4 text-sm text-slate-700 leading-relaxed">
-                    Dalam 4 level petualangan ini, kamu akan menguji pemahaman tentang amanah
-                    manusia di muka bumi, membedakan perilaku <em>islah</em> dan <em>fasad</em>,
-                    serta menjalankan simulasi ekosistem sekolah.
+                  <p className="mt-4 text-sm text-emerald-50/95 leading-relaxed">
+                    Dalam 4 level petualangan & Lab STEM 3D ini, kamu akan menguji pemahaman tentang
+                    amanah manusia di muka bumi, membedakan <em>islah</em> dan <em>fasad</em>,
+                    serta merancang ekosistem sekolah hijau.
                   </p>
 
-                  <div className="mt-5 space-y-2 text-xs text-slate-700">
+                  <div className="mt-5 space-y-2 text-xs text-emerald-50/90">
                     <div>
-                      <strong>Aturan Poin:</strong> +{config.rules.basePoints} poin per jawaban
-                      benar, bonus kecepatan hingga +{config.rules.maxSpeedBonus}, dan pengali
-                      streak hingga x3.
+                      <strong className="text-amber-200">Aturan Poin:</strong> +
+                      {config.rules.basePoints} poin per jawaban benar, bonus kecepatan hingga +
+                      {config.rules.maxSpeedBonus}, dan pengali streak hingga x3.
                     </div>
                     <div>
-                      <strong>Tanpa Pengurangan Poin:</strong> Jawaban salah tidak mengurangi
-                      poin, hanya mengurangi 1 hati dari {config.rules.startingLives} nyawa per
-                      level.
+                      <strong className="text-amber-200">Tanpa Pengurangan Poin:</strong> Jawaban
+                      salah tidak mengurangi poin, hanya mengurangi 1 hati dari{' '}
+                      {config.rules.startingLives} nyawa per level.
                     </div>
                   </div>
                 </div>
 
                 {/* Clean Tabular Summary Row */}
-                <div className="mt-6 pt-5 border-t border-emerald-950/10 grid grid-cols-3 gap-4">
+                <div className="mt-6 pt-5 border-t border-white/20 grid grid-cols-3 gap-4">
                   <div>
-                    <div className="text-xs text-slate-500">Skor Total</div>
-                    <div className="font-mono-num text-xl font-bold text-emerald-900 mt-0.5">
+                    <div className="text-xs text-emerald-100">Skor Total</div>
+                    <div className="font-mono-num text-xl font-bold text-white mt-0.5">
                       {gameState.totalScore}
                     </div>
                   </div>
                   <div>
-                    <div className="text-xs text-slate-500">Streak Terbaik</div>
-                    <div className="font-mono-num text-xl font-bold text-amber-700 mt-0.5">
+                    <div className="text-xs text-emerald-100">Streak Terbaik</div>
+                    <div className="font-mono-num text-xl font-bold text-amber-300 mt-0.5">
                       {gameState.maxStreak}x
                     </div>
                   </div>
                   <div>
-                    <div className="text-xs text-slate-500">Lencana</div>
-                    <div className="font-mono-num text-xl font-bold text-slate-900 mt-0.5">
+                    <div className="text-xs text-emerald-100">Lencana</div>
+                    <div className="font-mono-num text-xl font-bold text-sky-200 mt-0.5">
                       {unlockedBadgesList.length}/{config.badges.length}
                     </div>
                   </div>
@@ -985,19 +1050,20 @@ export default function App() {
                   const unlocked = lvl.id <= gameState.unlockedLevel;
                   const prog = gameState.levelProgress[lvl.id];
                   const qCount = config.challenges.filter((c) => c.levelId === lvl.id).length;
+                  const theme = LEVEL_THEMES[lvl.id] || LEVEL_THEMES[3];
 
                   return (
                     <div
                       key={lvl.id}
                       className={`rounded-2xl border p-5 sm:p-6 flex flex-col justify-between transition-colors ${
                         unlocked
-                          ? 'bg-white border-emerald-950/10'
+                          ? `${theme.cardBg} ${theme.cardBorder}`
                           : 'bg-slate-50 border-slate-200 opacity-80'
                       }`}
                     >
                       <div>
                         <div className="flex items-center justify-between gap-3">
-                          <span className="text-xs font-semibold text-emerald-800">
+                          <span className={`text-xs font-semibold ${unlocked ? theme.kickerText : 'text-slate-500'}`}>
                             Level {lvl.id} · {qCount} Tantangan
                           </span>
                           {/* Stars Display */}
@@ -1024,10 +1090,10 @@ export default function App() {
                         </div>
                       </div>
 
-                      <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+                      <div className="mt-5 pt-4 border-t border-slate-200/70 flex items-center justify-between gap-3">
                         <div className="text-xs text-slate-600">
                           {prog?.passed ? (
-                            <span className="text-emerald-800 font-semibold">
+                            <span className={`${theme.kickerText} font-semibold`}>
                               Lulus · Terbaik {prog.bestAccuracy}%
                             </span>
                           ) : unlocked ? (
@@ -1043,7 +1109,9 @@ export default function App() {
                           type="button"
                           disabled={!unlocked}
                           onClick={() => startLevel(lvl.id)}
-                          className="min-h-[40px] px-4 py-2 rounded-xl bg-emerald-700 text-white text-xs font-semibold hover:bg-emerald-800 disabled:bg-slate-200 disabled:text-slate-500 disabled:cursor-not-allowed transition-colors whitespace-nowrap"
+                          className={`min-h-[40px] px-4 py-2 rounded-xl text-white text-xs font-semibold disabled:bg-slate-200 disabled:text-slate-500 disabled:cursor-not-allowed transition-colors whitespace-nowrap ${
+                            unlocked ? theme.btnBg : ''
+                          }`}
                         >
                           {prog?.passed ? 'Main Lagi' : unlocked ? 'Mulai' : 'Terkunci'}
                         </button>
@@ -1065,12 +1133,13 @@ export default function App() {
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
                 {config.badges.map((badge) => {
                   const unlocked = gameState.unlockedBadgeIds.includes(badge.id);
+                  const unlockedStyle = BADGE_CARD_STYLES[badge.iconType] || 'bg-emerald-50 border-emerald-200';
                   return (
                     <div
                       key={badge.id}
-                      className={`p-3.5 rounded-xl border flex sm:flex-col items-center sm:items-start gap-3 ${
+                      className={`p-3.5 rounded-xl border flex sm:flex-col items-center sm:items-start gap-3 transition-colors ${
                         unlocked
-                          ? 'bg-[#F6FAF7] border-emerald-200'
+                          ? unlockedStyle
                           : 'bg-slate-50/70 border-slate-200 opacity-70'
                       }`}
                     >
@@ -1092,7 +1161,9 @@ export default function App() {
         )}
 
         {/* ==================== VIEW: ACTIVE GAMEPLAY ==================== */}
-        {view === 'play' && currentQuestion && (
+        {view === 'play' && currentQuestion && (() => {
+          const activeTheme = LEVEL_THEMES[activeLevelId] || LEVEL_THEMES[3];
+          return (
           <div className="max-w-4xl mx-auto space-y-5">
             {/* Compact Status Bar */}
             <div className="bg-white border border-emerald-950/10 rounded-2xl p-4 sm:px-6 flex flex-wrap items-center justify-between gap-4">
@@ -1105,9 +1176,9 @@ export default function App() {
                   <ArrowLeft className="w-3.5 h-3.5" />
                   <span>Peta</span>
                 </button>
-                <div className="text-sm font-semibold text-slate-900">
+                <div className={`text-sm font-semibold ${activeTheme.kickerText}`}>
                   Level {activeLevelId} · Soal{' '}
-                  <span className="font-mono-num">
+                  <span className="font-mono-num text-slate-900">
                     {qIndex + 1}/{levelQueue.length}
                   </span>
                 </div>
@@ -1127,7 +1198,7 @@ export default function App() {
                 <div className="flex items-center gap-1.5">
                   <Flame
                     className={`w-4 h-4 ${
-                      gameState.streak >= 3 ? 'text-amber-500' : 'text-slate-400'
+                      gameState.streak >= 3 ? 'text-orange-500' : 'text-slate-400'
                     }`}
                   />
                   <span className="text-slate-500 text-xs">Streak:</span>
@@ -1144,7 +1215,7 @@ export default function App() {
                         key={idx}
                         className={`w-4 h-4 ${
                           idx < lives
-                            ? 'fill-red-500 text-red-500'
+                            ? 'fill-rose-500 text-rose-500'
                             : 'text-slate-300'
                         }`}
                       />
@@ -1158,9 +1229,9 @@ export default function App() {
             </div>
 
             {/* Progress Bar */}
-            <div className="h-2 w-full bg-slate-200 rounded-full overflow-hidden">
+            <div className="h-2.5 w-full bg-slate-200 rounded-full overflow-hidden">
               <div
-                className="h-full bg-emerald-700 transition-all duration-300"
+                className={`h-full transition-all duration-300 ${activeTheme.barBg}`}
                 style={{
                   width: `${Math.round(
                     ((qIndex + (hasAnswered ? 1 : 0)) / levelQueue.length) * 100
@@ -1170,7 +1241,7 @@ export default function App() {
             </div>
 
             {/* Mascot Guidance Banner */}
-            <div className="bg-[#EFF5EF] border border-emerald-950/10 rounded-2xl px-4 py-3 flex items-center gap-3.5">
+            <div className={`${activeTheme.bannerBg} border ${activeTheme.bannerBorder} rounded-2xl px-4 py-3 flex items-center gap-3.5`}>
               <MascotAvatar
                 mood={
                   lastAnswerCorrect === true
@@ -1182,7 +1253,7 @@ export default function App() {
                 className="w-12 h-12 shrink-0"
               />
               <div className="text-sm text-slate-800">
-                <span className="font-semibold text-emerald-900">{config.mascotName}: </span>
+                <span className={`font-semibold ${activeTheme.kickerText}`}>{config.mascotName}: </span>
                 {mascotMessage}
               </div>
             </div>
@@ -1199,11 +1270,14 @@ export default function App() {
               onNext={handleNextQuestion}
             />
           </div>
-        )}
+          );
+        })()}
 
         {/* ==================== VIEW: LEVEL COMPLETE / RETRY ==================== */}
-        {view === 'level-result' && (
-          <div className="max-w-2xl mx-auto bg-white border border-emerald-950/10 rounded-2xl p-6 sm:p-8 text-center animate-pop-in">
+        {view === 'level-result' && (() => {
+          const resTheme = LEVEL_THEMES[activeLevelId] || LEVEL_THEMES[3];
+          return (
+          <div className={`max-w-2xl mx-auto ${resTheme.cardBg} border ${resTheme.cardBorder} rounded-2xl p-6 sm:p-8 text-center shadow-sm animate-pop-in`}>
             {lives <= 0 ? (
               <>
                 <div className="flex justify-center">
@@ -1220,14 +1294,14 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => startLevel(activeLevelId)}
-                    className="min-h-[44px] px-6 py-2.5 rounded-xl bg-emerald-700 text-white text-sm font-semibold hover:bg-emerald-800"
+                    className={`min-h-[44px] px-6 py-2.5 rounded-xl text-white text-sm font-semibold ${resTheme.btnBg}`}
                   >
                     Ulangi Level {activeLevelId}
                   </button>
                   <button
                     type="button"
                     onClick={() => setView('home')}
-                    className="min-h-[44px] px-5 py-2.5 rounded-xl border border-slate-200 text-slate-700 text-sm font-medium hover:bg-slate-50"
+                    className="min-h-[44px] px-5 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 text-sm font-medium hover:bg-slate-50"
                   >
                     Kembali ke Peta
                   </button>
@@ -1271,7 +1345,7 @@ export default function App() {
                         {levelCorrectCount}/{total} ({acc}%)
                       </strong>{' '}
                       · Poin diperoleh di level ini:{' '}
-                      <strong className="font-mono-num text-emerald-800">
+                      <strong className={`font-mono-num ${resTheme.kickerText}`}>
                         +{levelScoreEarned}
                       </strong>
                     </p>
@@ -1302,7 +1376,7 @@ export default function App() {
                         <button
                           type="button"
                           onClick={() => startLevel(activeLevelId + 1)}
-                          className="min-h-[44px] px-6 py-2.5 rounded-xl bg-emerald-700 text-white text-sm font-semibold hover:bg-emerald-800"
+                          className={`min-h-[44px] px-6 py-2.5 rounded-xl text-white text-sm font-semibold ${resTheme.btnBg}`}
                         >
                           Lanjut ke Level {activeLevelId + 1}
                         </button>
@@ -1310,7 +1384,7 @@ export default function App() {
                         <button
                           type="button"
                           onClick={() => setView('final-report')}
-                          className="min-h-[44px] px-6 py-2.5 rounded-xl bg-emerald-700 text-white text-sm font-semibold hover:bg-emerald-800"
+                          className="min-h-[44px] px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white text-sm font-semibold hover:from-emerald-700 hover:to-teal-700"
                         >
                           Lihat Laporan Akhir & Unduh PDF
                         </button>
@@ -1318,7 +1392,7 @@ export default function App() {
                         <button
                           type="button"
                           onClick={() => startLevel(activeLevelId)}
-                          className="min-h-[44px] px-6 py-2.5 rounded-xl bg-emerald-700 text-white text-sm font-semibold hover:bg-emerald-800"
+                          className={`min-h-[44px] px-6 py-2.5 rounded-xl text-white text-sm font-semibold ${resTheme.btnBg}`}
                         >
                           Coba Lagi Level {activeLevelId}
                         </button>
@@ -1326,7 +1400,7 @@ export default function App() {
                       <button
                         type="button"
                         onClick={() => setView('home')}
-                        className="min-h-[44px] px-5 py-2.5 rounded-xl border border-slate-200 text-slate-700 text-sm font-medium hover:bg-slate-50"
+                        className="min-h-[44px] px-5 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 text-sm font-medium hover:bg-slate-50"
                       >
                         Peta Level
                       </button>
@@ -1336,15 +1410,16 @@ export default function App() {
               })()
             )}
           </div>
-        )}
+          );
+        })()}
 
         {/* ==================== VIEW: FINAL REPORT & PDF ==================== */}
         {view === 'final-report' && (
           <div className="space-y-6 animate-pop-in">
-            <div className="bg-white border border-emerald-950/10 rounded-2xl p-6 sm:p-8">
+            <div className="bg-gradient-to-r from-white via-emerald-50/35 to-indigo-50/45 border border-emerald-200/70 rounded-2xl p-6 sm:p-8 shadow-sm">
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
-                  <div className="text-xs font-medium text-emerald-800">
+                  <div className="text-xs font-semibold text-indigo-700">
                     Rekap Capaian Belajar · {config.schoolName}
                   </div>
                   <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">
@@ -1358,29 +1433,29 @@ export default function App() {
                 <button
                   type="button"
                   onClick={handleDownloadPdf}
-                  className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-700 text-white text-sm font-semibold hover:bg-emerald-800 transition-colors whitespace-nowrap"
+                  className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white text-sm font-semibold hover:from-emerald-700 hover:to-teal-700 transition-colors whitespace-nowrap shadow-sm"
                 >
                   <Download className="w-4 h-4" />
                   <span>Unduh Laporan PDF</span>
                 </button>
               </div>
 
-              <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-4 pt-5 border-t border-slate-100">
-                <div>
-                  <div className="text-xs text-slate-500">Skor Total</div>
-                  <div className="font-mono-num text-2xl font-bold text-emerald-800 mt-0.5">
+              <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3.5 pt-5 border-t border-slate-200/70">
+                <div className="p-3.5 rounded-xl bg-emerald-50/80 border border-emerald-200/80">
+                  <div className="text-xs font-medium text-emerald-800">Skor Total</div>
+                  <div className="font-mono-num text-2xl font-bold text-emerald-900 mt-0.5">
                     {gameState.totalScore}
                   </div>
                 </div>
-                <div>
-                  <div className="text-xs text-slate-500">Streak Terbaik</div>
-                  <div className="font-mono-num text-2xl font-bold text-amber-700 mt-0.5">
+                <div className="p-3.5 rounded-xl bg-amber-50/80 border border-amber-200/80">
+                  <div className="text-xs font-medium text-amber-800">Streak Terbaik</div>
+                  <div className="font-mono-num text-2xl font-bold text-amber-900 mt-0.5">
                     {gameState.maxStreak}x
                   </div>
                 </div>
-                <div>
-                  <div className="text-xs text-slate-500">Level Lulus</div>
-                  <div className="font-mono-num text-2xl font-bold text-slate-900 mt-0.5">
+                <div className="p-3.5 rounded-xl bg-sky-50/80 border border-sky-200/80">
+                  <div className="text-xs font-medium text-sky-800">Level Lulus</div>
+                  <div className="font-mono-num text-2xl font-bold text-sky-900 mt-0.5">
                     {
                       Object.values(gameState.levelProgress).filter((p) => p.passed)
                         .length
@@ -1388,9 +1463,9 @@ export default function App() {
                     /{config.levels.length}
                   </div>
                 </div>
-                <div>
-                  <div className="text-xs text-slate-500">Lencana Terbuka</div>
-                  <div className="font-mono-num text-2xl font-bold text-slate-900 mt-0.5">
+                <div className="p-3.5 rounded-xl bg-indigo-50/80 border border-indigo-200/80">
+                  <div className="text-xs font-medium text-indigo-800">Lencana Terbuka</div>
+                  <div className="font-mono-num text-2xl font-bold text-indigo-900 mt-0.5">
                     {unlockedBadgesList.length}/{config.badges.length}
                   </div>
                 </div>
@@ -1418,10 +1493,16 @@ export default function App() {
                             {item.correct}/{item.total} ({item.percent}%)
                           </span>
                         </div>
-                        <div className="h-2 bg-slate-100 rounded-full overflow-hidden">
+                        <div className="h-2.5 bg-slate-100 rounded-full overflow-hidden">
                           <div
-                            className={`h-full ${
-                              item.percent >= 70 ? 'bg-emerald-600' : 'bg-amber-500'
+                            className={`h-full rounded-full ${
+                              item.percent >= 85
+                                ? 'bg-emerald-600'
+                                : item.percent >= 70
+                                ? 'bg-sky-600'
+                                : item.percent >= 50
+                                ? 'bg-amber-500'
+                                : 'bg-rose-500'
                             }`}
                             style={{ width: `${item.percent}%` }}
                           />
@@ -1498,10 +1579,13 @@ export default function App() {
 
         {/* ==================== VIEW: LOCAL LEADERBOARD ==================== */}
         {view === 'leaderboard' && (
-          <div className="max-w-3xl mx-auto bg-white border border-emerald-950/10 rounded-2xl p-6 sm:p-8 animate-pop-in">
+          <div className="max-w-3xl mx-auto bg-gradient-to-br from-white via-white to-amber-50/50 border border-amber-200/80 rounded-2xl p-6 sm:p-8 shadow-sm animate-pop-in">
             <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
               <div>
-                <h1 className="text-2xl font-bold text-slate-900">Papan Skor Lokal</h1>
+                <div className="text-xs font-semibold text-amber-700">
+                  Peringkat Siswa · {config.schoolName}
+                </div>
+                <h1 className="text-2xl font-bold text-slate-900 mt-0.5">Papan Skor Lokal</h1>
                 <p className="text-sm text-slate-600 mt-1">
                   Menampilkan 5 skor tertinggi yang tersimpan di perangkat ini.
                 </p>
@@ -1509,14 +1593,14 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setView('home')}
-                className="min-h-[40px] px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                className="min-h-[40px] px-4 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-50"
               >
                 Kembali ke Beranda
               </button>
             </div>
 
             {leaderboard.length === 0 ? (
-              <div className="p-8 text-center border border-dashed border-slate-200 rounded-xl text-sm text-slate-500">
+              <div className="p-8 text-center border border-dashed border-amber-300/70 bg-amber-50/30 rounded-xl text-sm text-slate-600">
                 Belum ada skor tercatat di papan skor lokal. Selesaikan satu level untuk mencatat
                 skormu!
               </div>
@@ -1534,26 +1618,44 @@ export default function App() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
-                    {leaderboard.map((entry, idx) => (
-                      <tr key={entry.id}>
-                        <td className="py-3.5 pr-4 font-mono-num font-bold text-emerald-800">
+                    {leaderboard.map((entry, idx) => {
+                      const rowBg =
+                        idx === 0
+                          ? 'bg-amber-50/70'
+                          : idx === 1
+                          ? 'bg-sky-50/60'
+                          : idx === 2
+                          ? 'bg-orange-50/50'
+                          : '';
+                      const rankColor =
+                        idx === 0
+                          ? 'text-amber-700'
+                          : idx === 1
+                          ? 'text-sky-700'
+                          : idx === 2
+                          ? 'text-orange-700'
+                          : 'text-emerald-800';
+                      return (
+                      <tr key={entry.id} className={rowBg}>
+                        <td className={`py-3.5 px-2.5 font-mono-num font-bold ${rankColor}`}>
                           #{idx + 1}
                         </td>
-                        <td className="py-3.5 pr-4 font-medium text-slate-900">
+                        <td className="py-3.5 pr-4 font-semibold text-slate-900">
                           {entry.name}
                         </td>
                         <td className="py-3.5 pr-4 text-slate-600">{entry.studentClass}</td>
-                        <td className="py-3.5 pr-4 text-right font-mono-num text-amber-700">
+                        <td className="py-3.5 pr-4 text-right font-mono-num font-semibold text-amber-700">
                           {entry.maxStreak}x
                         </td>
                         <td className="py-3.5 pr-4 text-right font-mono-num font-bold text-slate-900">
                           {entry.score}
                         </td>
-                        <td className="py-3.5 text-right text-xs text-slate-500">
+                        <td className="py-3.5 pr-2.5 text-right text-xs text-slate-500">
                           {entry.dateLabel}
                         </td>
                       </tr>
-                    ))}
+                      );
+                    })}
                   </tbody>
                 </table>
               </div>
@@ -1600,6 +1702,9 @@ export default function App() {
           </div>
         </div>
       </footer>
+
+      {/* Celebration Confetti */}
+      <ConfettiBurst active={showConfetti} />
 
       {/* Share Online Website Modal */}
       <ShareWebsiteModal

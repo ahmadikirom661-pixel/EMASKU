@@ -84,16 +84,16 @@ export function StemLabPage({
   return (
     <div className="space-y-6 animate-pop-in">
       {/* Header */}
-      <section className="bg-white border border-emerald-950/10 rounded-2xl p-6 sm:p-7">
+      <section className="bg-gradient-to-r from-emerald-700 via-teal-600 to-sky-600 text-white rounded-2xl p-6 sm:p-7 shadow-sm">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <div className="text-xs font-medium text-emerald-800">
+            <div className="text-xs font-semibold text-amber-200">
               Lab Maya 3D · Pendekatan STEM + Nilai Khalifatullah Fil 'Ard
             </div>
-            <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">
+            <h1 className="text-2xl sm:text-3xl font-bold text-white mt-1">
               Laboratorium 3D Ekosistem Sekolah Hijau
             </h1>
-            <p className="text-sm text-slate-600 mt-2 max-w-2xl">
+            <p className="text-sm text-emerald-50/95 mt-2 max-w-2xl">
               Eksplorasi hubungan sebab-akibat antara perilaku manusia dan kelestarian bumi secara
               visual 3D. Ubah variabel, amati animasi sungai, pohon, panel surya, dan turbin angin,
               lalu rekam minimal 3 data percobaan.
@@ -102,9 +102,9 @@ export function StemLabPage({
           <button
             type="button"
             onClick={onDownloadPdf}
-            className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-700 text-white text-sm font-semibold hover:bg-emerald-800 transition-colors whitespace-nowrap"
+            className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-emerald-900 text-sm font-semibold hover:bg-amber-50 transition-colors whitespace-nowrap shadow-sm"
           >
-            <Download className="w-4 h-4" />
+            <Download className="w-4 h-4 text-emerald-700" />
             <span>Unduh Laporan & Data STEM (PDF)</span>
           </button>
         </div>
@@ -126,10 +126,34 @@ export function StemLabPage({
 
           <div className="mt-4 flex flex-wrap gap-2">
             {[
-              { id: 'S' as const, label: 'Science (Sains)', icon: Atom },
-              { id: 'T' as const, label: 'Technology (Teknologi)', icon: Cpu },
-              { id: 'E' as const, label: 'Engineering (Rekayasa)', icon: Wrench },
-              { id: 'M' as const, label: 'Mathematics (Matematika)', icon: Calculator },
+              {
+                id: 'S' as const,
+                label: 'Science (Sains)',
+                icon: Atom,
+                activeCls: 'bg-cyan-700 text-white',
+                idleCls: 'bg-cyan-50 text-cyan-900 hover:bg-cyan-100',
+              },
+              {
+                id: 'T' as const,
+                label: 'Technology (Teknologi)',
+                icon: Cpu,
+                activeCls: 'bg-indigo-600 text-white',
+                idleCls: 'bg-indigo-50 text-indigo-900 hover:bg-indigo-100',
+              },
+              {
+                id: 'E' as const,
+                label: 'Engineering (Rekayasa)',
+                icon: Wrench,
+                activeCls: 'bg-amber-600 text-white',
+                idleCls: 'bg-amber-50 text-amber-900 hover:bg-amber-100',
+              },
+              {
+                id: 'M' as const,
+                label: 'Mathematics (Matematika)',
+                icon: Calculator,
+                activeCls: 'bg-emerald-700 text-white',
+                idleCls: 'bg-emerald-50 text-emerald-900 hover:bg-emerald-100',
+              },
             ].map((tab) => {
               const Icon = tab.icon;
               const active = activePillar === tab.id;
@@ -139,9 +163,7 @@ export function StemLabPage({
                   type="button"
                   onClick={() => setActivePillar(tab.id)}
                   className={`min-h-[40px] inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap ${
-                    active
-                      ? 'bg-emerald-700 text-white'
-                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                    active ? tab.activeCls : tab.idleCls
                   }`}
                 >
                   <Icon className="w-4 h-4" />
@@ -151,7 +173,17 @@ export function StemLabPage({
             })}
           </div>
 
-          <div className="mt-5 p-4 rounded-xl bg-[#F8FAF7] border border-slate-200 text-sm text-slate-700 space-y-2 leading-relaxed">
+          <div
+            className={`mt-5 p-4 rounded-xl border text-sm text-slate-700 space-y-2 leading-relaxed transition-colors ${
+              activePillar === 'S'
+                ? 'bg-cyan-50/55 border-cyan-200'
+                : activePillar === 'T'
+                ? 'bg-indigo-50/55 border-indigo-200'
+                : activePillar === 'E'
+                ? 'bg-amber-50/55 border-amber-200'
+                : 'bg-emerald-50/55 border-emerald-200'
+            }`}
+          >
             {activePillar === 'S' && (
               <>
                 <div className="font-bold text-slate-900">

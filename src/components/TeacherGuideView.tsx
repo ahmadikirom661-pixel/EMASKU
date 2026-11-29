@@ -48,10 +48,10 @@ export function TeacherGuideView({
   return (
     <div className="space-y-6 animate-pop-in">
       {/* Header Summary */}
-      <div className="bg-white border border-emerald-950/10 rounded-2xl p-6 sm:p-7">
+      <div className="bg-gradient-to-r from-white via-emerald-50/40 to-sky-50/60 border border-emerald-200/70 rounded-2xl p-6 sm:p-7">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <div className="text-xs font-medium text-emerald-800">
+            <div className="text-xs font-semibold text-teal-700">
               Dokumen Perencanaan & Kendali Guru · {config.schoolName}
             </div>
             <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">
@@ -66,7 +66,7 @@ export function TeacherGuideView({
           <button
             type="button"
             onClick={() => exportStandaloneHtml(config)}
-            className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-700 text-white text-sm font-semibold hover:bg-emerald-800 transition-colors whitespace-nowrap"
+            className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white text-sm font-semibold hover:from-emerald-700 hover:to-teal-700 transition-colors whitespace-nowrap shadow-sm"
           >
             <Download className="w-4 h-4" />
             <span>Unduh Versi 1 File HTML</span>
@@ -74,14 +74,14 @@ export function TeacherGuideView({
         </div>
 
         {/* Sub-navigation Tabs */}
-        <div className="mt-6 flex flex-wrap gap-2 border-t border-slate-100 pt-4">
+        <div className="mt-6 flex flex-wrap gap-2 border-t border-slate-200/70 pt-4">
           <button
             type="button"
             onClick={() => setActiveTab('langkah0')}
             className={`min-h-[40px] inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-colors whitespace-nowrap ${
               activeTab === 'langkah0'
-                ? 'bg-emerald-700 text-white'
-                : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                ? 'bg-emerald-700 text-white shadow-sm'
+                : 'bg-emerald-50 text-emerald-900 hover:bg-emerald-100'
             }`}
           >
             <BookOpen className="w-4 h-4" />
@@ -92,8 +92,8 @@ export function TeacherGuideView({
             onClick={() => setActiveTab('panduan')}
             className={`min-h-[40px] inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-colors whitespace-nowrap ${
               activeTab === 'panduan'
-                ? 'bg-emerald-700 text-white'
-                : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                ? 'bg-sky-600 text-white shadow-sm'
+                : 'bg-sky-50 text-sky-900 hover:bg-sky-100'
             }`}
           >
             <ListChecks className="w-4 h-4" />
@@ -104,8 +104,8 @@ export function TeacherGuideView({
             onClick={() => setActiveTab('editor')}
             className={`min-h-[40px] inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-colors whitespace-nowrap ${
               activeTab === 'editor'
-                ? 'bg-emerald-700 text-white'
-                : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                ? 'bg-indigo-600 text-white shadow-sm'
+                : 'bg-indigo-50 text-indigo-900 hover:bg-indigo-100'
             }`}
           >
             <Sliders className="w-4 h-4" />
@@ -129,8 +129,8 @@ export function TeacherGuideView({
               </h3>
               <div className="mt-3 space-y-3">
                 {config.langkah0.misconceptions.map((m, i) => (
-                  <div key={i} className="p-4 rounded-xl bg-[#F8FAF7] border border-slate-200">
-                    <div className="text-sm font-semibold text-red-800">
+                  <div key={i} className="p-4 rounded-xl bg-gradient-to-r from-rose-50/60 to-emerald-50/50 border border-slate-200">
+                    <div className="text-sm font-semibold text-rose-800">
                       Miskonsepsi {i + 1}: {m.myth}
                     </div>
                     <div className="text-sm text-slate-700 mt-1">
@@ -142,7 +142,7 @@ export function TeacherGuideView({
               </div>
             </div>
 
-            <div className="bg-white border border-emerald-950/10 rounded-2xl p-6">
+            <div className="bg-white border border-sky-200/80 rounded-2xl p-6">
               <h2 className="text-lg font-bold text-slate-900">
                 3. Pemetaan Konsep & Mekanik Tiap Level
               </h2>
@@ -152,7 +152,7 @@ export function TeacherGuideView({
                     <div className="font-semibold text-sm text-slate-900">
                       Level {lvl.id}: {lvl.title}
                     </div>
-                    <div className="text-xs text-emerald-800 mt-0.5">{lvl.conceptFocus}</div>
+                    <div className="text-xs text-sky-700 font-medium mt-0.5">{lvl.conceptFocus}</div>
                     <div className="text-xs text-slate-500 mt-0.5">
                       Mekanik: {lvl.mechanicsSummary} · Ambang lulus: {lvl.passingPercent}%
                     </div>
@@ -163,7 +163,7 @@ export function TeacherGuideView({
           </div>
 
           <div className="lg:col-span-5 space-y-6">
-            <div className="bg-white border border-emerald-950/10 rounded-2xl p-6">
+            <div className="bg-gradient-to-br from-white to-emerald-50/60 border border-emerald-200/80 rounded-2xl p-6">
               <h2 className="text-lg font-bold text-slate-900">Checklist Kualitas Keilmuan</h2>
               <ul className="mt-4 space-y-3">
                 {config.qualityChecklist.map((item, idx) => (
@@ -175,7 +175,7 @@ export function TeacherGuideView({
               </ul>
             </div>
 
-            <div className="bg-white border border-emerald-950/10 rounded-2xl p-6">
+            <div className="bg-gradient-to-br from-white to-amber-50/50 border border-amber-200/80 rounded-2xl p-6">
               <h2 className="text-lg font-bold text-slate-900">Sumber Rujukan</h2>
               <ul className="mt-3 space-y-2 text-sm text-slate-600 list-disc pl-5">
                 {config.langkah0.references.map((ref, idx) => (
@@ -194,21 +194,21 @@ export function TeacherGuideView({
             Panduan Penggunaan di Kelas (± 40 Menit)
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="p-4 rounded-xl bg-[#F8FAF7] border border-slate-200">
-              <div className="text-sm font-bold text-emerald-800">1. Persiapan (5 Menit)</div>
+            <div className="p-4 rounded-xl bg-sky-50/70 border border-sky-200">
+              <div className="text-sm font-bold text-sky-800">1. Persiapan (5 Menit)</div>
               <p className="text-sm text-slate-700 mt-1.5">
                 Siswa membuka media ini melalui tautan aplikasi atau file HTML mandiri di gawai/laptop
                 masing-masing, lalu mengisi Nama Lengkap, Kelas (9A–9I), dan Nomor Absen.
               </p>
             </div>
-            <div className="p-4 rounded-xl bg-[#F8FAF7] border border-slate-200">
-              <div className="text-sm font-bold text-emerald-800">2. Eksplorasi Level 1–4 (25 Menit)</div>
+            <div className="p-4 rounded-xl bg-amber-50/70 border border-amber-200">
+              <div className="text-sm font-bold text-amber-800">2. Eksplorasi Level 1–4 (25 Menit)</div>
               <p className="text-sm text-slate-700 mt-1.5">
                 Siswa menuntaskan 4 level secara bertahap. Ingatkan siswa agar membaca kotak
                 pembahasan setelah menjawab dan mencoba simulasi ekosistem di Level 3 hingga lestari.
               </p>
             </div>
-            <div className="p-4 rounded-xl bg-[#F8FAF7] border border-slate-200">
+            <div className="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200">
               <div className="text-sm font-bold text-emerald-800">3. Refleksi & Laporan PDF (10 Menit)</div>
               <p className="text-sm text-slate-700 mt-1.5">
                 Siswa mengunduh file PDF laporan hasil belajar lalu mengumpulkannya ke Google
